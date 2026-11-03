@@ -48,6 +48,11 @@ export function loadContent() {
 
   window.PROJECTS = [
     {
+      id: "hcdi", title: "Human Centered Design", year: "2026", tag: "Columbia · HCDI",
+      desc: "Coursework from Human Centered Design & Innovation at Columbia. A shoe designed around one classmate, then Spotter, a sensor system that alerts the incoming train when someone falls onto the subway tracks.",
+      tech: ["User research", "Sketching", "Prototyping", "Storyboarding"], link: "/hcdi/index.html"
+    },
+    {
       id: "genesis", title: "Genesis Labs", year: "2025", tag: "Founder",
       desc: "An AI workflow systems studio for financial institutions and fintech companies. We design and implement intelligent infrastructure across fintech, risk, and compliance.",
       tech: ["LLMs", "Agents", "Risk", "Compliance"], link: "https://genesislabs.vc", featured: true

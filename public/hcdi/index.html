@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<title>Jacqline’s HCDI Portfolio</title>
+<meta name="description" content="Jacqline Geng’s coursework from Human Centered Design &amp; Innovation at Columbia. A shoe designed for a classmate, then Spotter, a subway track detection system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: matches jacqlinegeng.me. Warm notebook paper, one 68ch reading column in a 1120px frame, sketches break out wide, lavender as the only accent, ruled diary paper for reflections */
+:root {
+  --paper: #F4F2EC;
+  --paper-2: #EAE8E0;
+  --card: #FBFAF6;
+  --ink: #1C1B20;
+  --ink-2: #56535E;
+  --ink-3: #8E8B96;
+  --line: rgba(28, 27, 32, 0.10);
+  --rule: rgba(120, 124, 180, 0.16);
+  --margin: rgba(192, 150, 160, 0.38);
+  --lav: #C0C9EE;
+  --lav-soft: #DEE2F5;
+  --lav-mid: #9AA0D4;
+  --lav-deep: #5B5FAF;
+  --lav-ink: #4C4F88;
+  --bar: #D4D2DD;
+  --pip1: #F2C9B8;
+  --pip2: #C0C9EE;
+  --pip3: #CDE2C6;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.6), 0 22px 50px -34px rgba(40, 38, 70, 0.42);
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--lav); color: var(--ink); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--lav-deep); outline-offset: 3px; border-radius: 4px; }
+em { font-style: italic; }
+
+.wrap {
+  width: 100%;
+  max-width: 1168px;
+  margin-inline: auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+
+.eyebrow, .label, figcaption.mono, .meta dt, .chart-axis, .scale-ends, .stage-tag {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lav-deep);
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; color: var(--ink); letter-spacing: -0.015em; }
+p { color: var(--ink-2); }
+.hand { font-family: var(--hand); font-weight: 500; color: var(--lav-ink); }
+
+/* Top bar */
+.topbar { padding-block: 22px 0; }
+.topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand i {
+  width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+  background: linear-gradient(150deg, var(--lav), var(--lav-mid));
+  font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.brand span { font-family: var(--serif); font-size: 1.25rem; line-height: 1; }
+.back { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; padding: 7px 10px; border-radius: 8px; }
+.back:hover { color: var(--lav-ink); background: var(--lav-soft); }
+
+/* Hero */
+.hero {
+  padding-block: clamp(56px, 9vw, 120px) clamp(48px, 7vw, 88px);
+  background:
+    radial-gradient(900px 520px at 78% 0%, rgba(192, 201, 238, 0.35), transparent 70%);
+}
+.hero .wrap { display: flex; flex-direction: column; gap: 26px; }
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  max-width: 13ch;
+}
+.hero h1 em { color: var(--lav-deep); }
+.hero .hand { font-size: 1.6rem; line-height: 1.1; transform: rotate(-2deg); transform-origin: left; margin-top: -6px; }
+.lede { font-size: 1.15rem; line-height: 1.6; max-width: 56ch; }
+
+.index { display: flex; flex-direction: column; border-top: 1px solid var(--line); margin-top: 12px; }
+.index a {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px 20px; align-items: baseline;
+  padding: 22px 6px; border-bottom: 1px solid var(--line); text-decoration: none;
+}
+.index a:hover { background: rgba(192, 201, 238, 0.14); }
+.index .num { font-family: var(--mono); font-size: 0.78rem; color: var(--lav-deep); letter-spacing: 0.08em; }
+.index strong { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.05; display: block; }
+.index .dsc { display: block; color: var(--ink-2); font-size: 0.98rem; margin-top: 6px; max-width: 60ch; }
+.index .tg { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); text-align: right; white-space: nowrap; }
+
+/* Projects */
+.project { padding-block: clamp(64px, 9vw, 112px); }
+.project + .project { border-top: 1px solid var(--line); }
+.tactile {
+  height: 26px; margin-bottom: 40px; border-radius: 4px;
+  background-color: var(--lav-soft);
+  background-image: radial-gradient(circle, var(--lav-mid) 2.6px, transparent 3.2px);
+  background-size: 15px 15px; background-position: 3px 0;
+  border-top: 2px solid var(--lav-mid);
+}
+.proj-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 44px; }
+.proj-head h2 { font-size: clamp(3.2rem, 9vw, 6.6rem); line-height: 0.92; letter-spacing: -0.03em; }
+.proj-head h2 em { color: var(--lav-deep); }
+.proj-lede { font-size: 1.22rem; line-height: 1.55; max-width: 52ch; color: var(--ink); }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+.meta div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.meta dd { font-size: 0.96rem; line-height: 1.5; color: var(--ink); }
+.fill-in { font-family: var(--mono); font-size: 0.85rem; background: var(--lav-soft); color: var(--lav-ink); padding: 2px 8px; border-radius: 999px; border: 1px dashed var(--lav-mid); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pills span { font-family: var(--mono); font-size: 0.74rem; color: var(--ink-2); background: var(--paper-2); padding: 3px 10px; border-radius: 6px; }
+
+figure.shot img { border-radius: 8px; background: var(--card); box-shadow: var(--shadow); }
+figure.shot figcaption { font-family: var(--hand); font-size: 1.3rem; line-height: 1.2; color: var(--lav-ink); margin-top: 12px; }
+.lead-fig { margin-bottom: 72px; }
+
+.stages { display: flex; flex-direction: column; gap: 84px; }
+.stage { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 32px; }
+.stage-tag { padding-top: 12px; border-top: 1px solid var(--ink); align-self: start; display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); }
+.stage-tag b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 2.2rem; line-height: 1; letter-spacing: 0; color: var(--lav-deep); text-transform: none; }
+.stage-body { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.stage-body h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.05; max-width: 22ch; }
+.stage-body p { max-width: 68ch; }
+.stage-body p b { color: var(--ink); font-weight: 600; }
+
+/* Cards */
+.card { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.card h4 { font-family: var(--serif); font-weight: 400; font-size: 1.55rem; line-height: 1.1; color: var(--ink); }
+.card p, .card li { font-size: 0.95rem; line-height: 1.55; color: var(--ink-2); }
+.card .foot { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line); font-family: var(--mono); font-size: 0.74rem; color: var(--ink); letter-spacing: 0.02em; }
+.card .foot b { font-weight: 500; color: var(--lav-deep); letter-spacing: 0.12em; text-transform: uppercase; margin-right: 6px; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ticks { display: flex; flex-direction: column; gap: 7px; }
+.ticks li { position: relative; padding-left: 18px; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 9px; height: 1.5px; background: var(--lav-deep); }
+
+/* Shoe */
+.quote-big { font-family: var(--serif); font-style: italic; font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.08; letter-spacing: -0.015em; color: var(--ink); max-width: 20ch; }
+.quote-wrap { display: flex; flex-direction: column; gap: 8px; }
+.quote-wrap .hand { font-size: 1.35rem; transform: rotate(-1.5deg); transform-origin: left; }
+
+/* Spotter chart */
+.chart { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; max-width: 640px; }
+.chart h4 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+.bar-row { display: grid; grid-template-columns: 108px minmax(0, 1fr) 46px; gap: 14px; align-items: center; font-size: 0.92rem; color: var(--ink-2); }
+.bar-track { height: 20px; background: linear-gradient(90deg, var(--line) 0 1px, transparent 1px) 0 0 / 25% 100% repeat-x; border-right: 1px solid var(--line); }
+.bar { height: 100%; width: calc(var(--v) * 1%); background: var(--bar); border-radius: 0 4px 4px 0; }
+.bar.hot { background: var(--lav-deep); }
+.bar-row b { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
+.chart-axis { display: grid; grid-template-columns: 108px minmax(0, 1fr) 46px; gap: 14px; letter-spacing: 0.04em; color: var(--ink-2); }
+.chart-axis > span:nth-child(2) { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+
+.dfv { display: flex; flex-direction: column; gap: 5px; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-2); padding-top: 6px; }
+.dfv div { display: grid; grid-template-columns: 92px 56px auto; gap: 10px; align-items: center; }
+.dfv i { display: flex; gap: 3px; }
+.dfv i::before, .dfv i::after, .dfv i span { content: ""; display: block; width: 16px; height: 6px; border-radius: 3px; background: var(--paper-2); }
+.dfv [data-l] i::before { background: var(--lav-deep); }
+.dfv [data-l="2"] i span, .dfv [data-l="3"] i span { background: var(--lav-deep); }
+.dfv [data-l="3"] i::after { background: var(--lav-deep); }
+
+.hmw { padding: 26px 30px; background: var(--lav-soft); border-radius: 10px; max-width: 64ch; display: flex; flex-direction: column; gap: 10px; }
+.hmw p:not(.eyebrow) { font-family: var(--serif); font-size: clamp(1.45rem, 2.5vw, 1.85rem); line-height: 1.25; color: var(--ink); }
+.pull { font-family: var(--serif); font-style: italic; font-size: 1.55rem; line-height: 1.3; max-width: 46ch; padding-left: 22px; border-left: 2px solid var(--lav-mid); color: var(--ink); }
+.pull cite { display: block; margin-top: 10px; font-style: normal; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+
+/* Rating scale */
+.scale { display: flex; flex-direction: column; gap: 4px; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.scale-ends { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; letter-spacing: 0.08em; color: var(--ink-2); }
+.scale-ends > span:last-child { display: flex; justify-content: space-between; }
+.scale-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: end; min-height: 92px; }
+.scale-name { font-family: var(--serif); font-size: 1.35rem; line-height: 1.1; padding-bottom: 4px; color: var(--ink); }
+.scale-row.pick .scale-name::after { content: "our pick"; display: block; font-family: var(--hand); font-size: 1.15rem; color: var(--lav-deep); }
+.track { position: relative; height: 92px; margin-inline: 15px; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; bottom: 12px; height: 2px; background: var(--ink-3); border-radius: 2px; }
+.track i { position: absolute; bottom: 5px; left: calc(var(--t) * 10%); width: 1.5px; height: 16px; margin-left: -0.75px; background: var(--ink-3); }
+.track i.major { height: 24px; bottom: 1px; width: 2px; margin-left: -1px; background: var(--ink-2); }
+.pip {
+  position: absolute; left: calc(var(--pos) * 10%); bottom: calc(26px + var(--lane) * 32px); transform: translateX(-50%);
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--mono); font-weight: 500; font-size: 0.82rem; color: var(--ink); border: 1.5px solid var(--ink);
+  box-shadow: 0 6px 14px -8px rgba(40, 38, 70, 0.5);
+}
+.p1 { background: var(--pip1); } .p2 { background: var(--pip2); } .p3 { background: var(--pip3); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 14px; margin-top: 8px; border-top: 1px dashed var(--line); font-size: 0.85rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend .pip { position: static; transform: none; width: 22px; height: 22px; font-size: 0.7rem; box-shadow: none; }
+.result { font-family: var(--serif); font-size: 1.7rem; line-height: 1.2; color: var(--ink); }
+.result mark { background: linear-gradient(transparent 55%, var(--lav) 55%); color: var(--ink); padding: 0 2px; }
+
+/* Storyboard */
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; }
+.gallery figure { display: flex; flex-direction: column; min-width: 0; }
+.gallery img { border-radius: 6px; box-shadow: var(--shadow); }
+.gallery figcaption { margin-top: 10px; font-size: 0.88rem; line-height: 1.45; color: var(--ink-2); }
+.gallery figcaption b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.2rem; color: var(--lav-deep); margin-right: 6px; }
+
+.pitch { padding: 30px 32px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); max-width: 70ch; display: flex; flex-direction: column; gap: 14px; }
+.pitch p:not(.eyebrow) { color: var(--ink); font-size: 1.05rem; line-height: 1.7; }
+
+/* Ruled diary paper, as on the site */
+.learned { margin-top: 84px; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 32px; }
+.diary {
+  background-color: var(--card);
+  background-image:
+    linear-gradient(90deg, transparent 52px, var(--margin) 52px, var(--margin) 53px, transparent 53px),
+    repeating-linear-gradient(180deg, transparent 0, transparent 33px, var(--rule) 33px, var(--rule) 34px);
+  border-radius: 6px; box-shadow: var(--shadow);
+  padding: 34px 40px 34px 76px; max-width: 760px;
+}
+.diary ol { display: flex; flex-direction: column; counter-reset: l; }
+.diary li { counter-increment: l; position: relative; font-size: 0.98rem; line-height: 34px; color: var(--ink-2); }
+.diary li::before { content: counter(l) "."; position: absolute; left: -26px; font-family: var(--hand); font-size: 1.3rem; color: var(--lav-deep); }
+.diary li b { color: var(--ink); font-weight: 600; }
+.diary .sig { font-family: var(--hand); font-size: 1.45rem; line-height: 34px; color: var(--lav-ink); margin-top: 0; }
+
+footer { padding-block: 44px 64px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; }
+footer p { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink-2); }
+footer a { color: var(--lav-ink); }
+
+@media (max-width: 820px) {
+  .stage, .learned { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .stage-tag { flex-direction: row; align-items: baseline; gap: 12px; }
+  .trio, .duo { grid-template-columns: minmax(0, 1fr); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scale-ends, .scale-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .scale-ends > span:first-child { display: none; }
+  .scale-row { min-height: 0; }
+  .index a { grid-template-columns: 40px minmax(0, 1fr); }
+  .index .tg { grid-column: 2; text-align: left; white-space: normal; }
+}
+@media (max-width: 480px) {
+  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .bar-row, .chart-axis { grid-template-columns: 88px minmax(0, 1fr) 42px; gap: 10px; }
+  .scale { padding: 18px 12px; }
+  .diary { padding: 26px 20px 26px 62px; background-image:
+    linear-gradient(90deg, transparent 44px, var(--margin) 44px, var(--margin) 45px, transparent 45px),
+    repeating-linear-gradient(180deg, transparent 0, transparent 33px, var(--rule) 33px, var(--rule) 34px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .index a, .back { transition: background-color 0.15s ease, color 0.15s ease; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://jacqlinegeng.me/"><i>j</i><span>jacqline</span></a>
+    <a class="back" href="https://jacqlinegeng.me/#projects">All projects</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Coursework · IEME E4201 Human Centered Design &amp; Innovation · Columbia · Fall 2026</p>
+    <h1>From one classmate’s <em>shoe</em> to four million <em>subway riders</em></h1>
+    <p class="hand">two projects, in the order I made them</p>
+    <p class="lede">I’m Jacqline Geng, an MBA × MS in AI student at Columbia. This page collects my work from HCDI, with the interviews, sketches, prototypes and tests behind each project.</p>
+    <nav class="index" aria-label="Projects">
+      <a href="#shoe"><span class="num">01</span><span><strong>A Shoe for David</strong><span class="dsc">Interview a classmate, design for him, then redesign with his feedback.</span></span><span class="tg">Individual</span></a>
+      <a href="#spotter"><span class="num">02</span><span><strong>Spotter</strong><span class="dsc">A track detection system that alerts the incoming train when someone falls in.</span></span><span class="tg">Team of four</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="project" id="shoe" aria-labelledby="shoe-h">
+  <div class="wrap">
+    <header class="proj-head">
+      <p class="eyebrow">Project 01 · Individual · Two design rounds</p>
+      <h2 id="shoe-h">A Shoe for <em>David</em></h2>
+      <p class="proj-lede">Interview a classmate, design a shoe that fits his life, then redesign it with his feedback.</p>
+      <dl class="meta">
+        <div><dt>Partner</dt><dd>David, an MBA × MS classmate</dd></div>
+        <div><dt>Brief</dt><dd>US 11.5 wide, under $200 on cost per wear</dd></div>
+        <div><dt>Methods</dt><dd class="pills"><span>Empathy interview</span><span>Needs, wants, aspirations</span><span>Annotated sketching</span><span>AI concept</span><span>Co-creation</span></dd></div>
+      </dl>
+    </header>
+
+    <ol class="stages">
+      <li class="stage">
+        <p class="stage-tag"><b>i.</b>Interview</p>
+        <div class="stage-body">
+          <div class="quote-wrap">
+            <p class="quote-big">“I just want a shoe that does everything. I don’t wanna think about it.”</p>
+            <p class="hand">David, in our first interview</p>
+          </div>
+          <p>David grew up in LA and moved to New York a month before we met. He owns six pairs of shoes but wears one pair of running shoes about 80% of the time, four years in and now worn through.</p>
+          <div class="trio">
+            <div class="card"><p class="eyebrow">Needs</p><ul class="ticks"><li>All day comfort, from LA driver to NYC walker</li><li>Room for wide feet</li><li>Rain and snow ready, under $200 on cost per wear</li></ul></div>
+            <div class="card"><p class="eyebrow">Wants</p><ul class="ticks"><li>An Oxford look, like the pair he has kept 7 years</li><li>Neutrals, low top, medium sole</li><li>Function first, but never ugly</li></ul></div>
+            <div class="card"><p class="eyebrow">Aspirations</p><ul class="ticks"><li>Presentable and competent while recruiting</li><li>Himself as an LA native starting over in NYC</li><li>Calm routines. Find what works, stick with it</li></ul></div>
+          </div>
+          <p><b>Insight.</b> He automates small choices, from breakfast to socks to shoes, to save energy for what matters. The shoe’s job is to make him look competent without costing him a thought.</p>
+        </div>
+      </li>
+
+      <li class="stage">
+        <p class="stage-tag"><b>ii.</b>Design</p>
+        <div class="stage-body">
+          <h3>The Park Avenue Commuter</h3>
+          <p>A low top white leather Oxford with closed lacing and a stitched cap toe, on a cushioned pod sole.</p>
+          <figure class="shot"><img src="img/shoe-commuter.jpg" width="1200" height="869" alt="Annotated pencil sketch of a white leather Oxford sneaker with a cap toe, closed lacing, navy heel tab and a cushioned pod sole"><figcaption>round one, annotated concept sketch</figcaption></figure>
+          <div class="duo">
+            <div class="card"><p class="eyebrow">Functional value</p><ul class="ticks"><li>Walk for miles with a wide toe box and pod cushioning</li><li>Weatherproof leather with sealed seams</li><li>Dressy enough for events, easy enough for class</li></ul></div>
+            <div class="card"><p class="eyebrow">Emotional value</p><ul class="ticks"><li>Confidence to look put together in any room</li><li>Continuity with the Oxford he loves</li><li>One fewer decision every morning</li></ul></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="stage">
+        <p class="stage-tag"><b>iii.</b>Feedback</p>
+        <div class="stage-body">
+          <h3>David picked the AI concept over mine</h3>
+          <p>For round two I generated an alternative with AI, Monolith, a seamless black derby on a sneaker sole, and asked David to compare it with my sketch.</p>
+          <figure class="shot"><img src="img/shoe-monolith.jpg" width="1400" height="788" alt="Concept card for Monolith, a black one piece leather derby on a pale wraparound rubber sole, with specs for upper, sole, fit, colorway and a $175 target price"><figcaption>Monolith, the AI comparison concept</figcaption></figure>
+          <div class="duo">
+            <div class="card"><p class="eyebrow">Why he chose it</p><ul class="ticks"><li>My sporty pod sole fought the formal Oxford upper</li><li>Monolith looked more cohesive and polished</li></ul></div>
+            <div class="card"><p class="eyebrow">What that revealed</p><ul class="ticks"><li>His style is conservative but elevated, what he calls quiet luxury</li><li>He wants to stand out for looking polished, not for eccentric style</li></ul></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="stage">
+        <p class="stage-tag"><b>iv.</b>Co-create</p>
+        <div class="stage-body">
+          <h3>Hudson, sketched together</h3>
+          <p>We kept the Oxford he loves and the comfort he needs, and made the whole shoe read as one object. Rich dark brown leather, a taller cap toe, and a slim white cupsole with no tubes. Navy lining and gold eyelets only show up close.</p>
+          <figure class="shot"><img src="img/shoe-hudson.jpg" width="1400" height="467" alt="Annotated sketch of the Hudson, a dark brown leather Oxford with a taller cap toe, navy lining, gold eyelets and a slim white cupsole"><figcaption>Hudson, co-created with David</figcaption></figure>
+          <div class="duo">
+            <div class="card"><p class="eyebrow">Functional value</p><ul class="ticks"><li>One shoe for campus, the subway and networking</li><li>Waterproof, comfortable for long walks, easy to clean</li><li>Built to last for years</li></ul></div>
+            <div class="card"><p class="eyebrow">Emotional value</p><ul class="ticks"><li>Polished and respectable on the path to an offer</li><li>Stands out for quality, not eccentricity</li><li>Quiet luxury he is proud to wear</li></ul></div>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="learned">
+      <p class="stage-tag"><b>p.s.</b>What I learned</p>
+      <div class="diary">
+        <ol>
+          <li><b>Needs aren’t the whole story.</b> My first design covered comfort, weather and versatility, but David cared just as much about the shoe reading as one coherent object.</li>
+          <li><b>A contrasting concept helps people say what they want.</b> Comparing my sketch with an AI concept gave David the words for quiet luxury, and Hudson came out of that conversation.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="project" id="spotter" aria-labelledby="spotter-h">
+  <div class="wrap">
+    <div class="tactile" aria-hidden="true"></div>
+    <header class="proj-head">
+      <p class="eyebrow">Project 02 · Team of four · NYC subway safety</p>
+      <h2 id="spotter-h">Spotter</h2>
+      <p class="proj-lede">A sensor pod under the platform edge that detects a person on the tracks and alerts the incoming train in seconds.</p>
+      <dl class="meta">
+        <div><dt>Team</dt><dd>Akhil, David, Jacqline, Aidan</dd></div>
+        <div><dt>My role</dt><dd><span class="fill-in">[Add your role]</span></dd></div>
+        <div><dt>Methods</dt><dd class="pills"><span>Rider interviews</span><span>Desk research</span><span>DFV scoring</span><span>Competitive scan</span><span>Rating scale test</span><span>Storyboard</span><span>Pitch</span></dd></div>
+      </dl>
+    </header>
+
+    <figure class="shot lead-fig">
+      <img src="img/spotter-frame-3.jpg" width="900" height="503" alt="Illustration of a subway platform where a rider lies on the track bed, outlined by the Spotter sensor beam while bystanders react">
+      <figcaption>from our storyboard, Spotter finds a rider who has fallen onto the track</figcaption>
+    </figure>
+
+    <ol class="stages">
+      <li class="stage">
+        <p class="stage-tag"><b>i.</b>Research</p>
+        <div class="stage-body">
+          <h3>Being safe and feeling safe aren’t the same thing</h3>
+          <p>The subway carried 1,282 million rides in 2025, about 4 million riders on an average weekday across 472 stations. Violent crime is statistically rare, but the headlines don’t stop. Major subway crimes rose 17% in the first five weeks of 2026, and in September two people were struck and killed by a 4 train at Spring Street. Riders feel least safe on the platform.</p>
+          <div class="chart" role="img" aria-label="Share of NYC riders who feel safe. On trains 63 percent, in stations 59 percent, on platforms 53 percent.">
+            <h4>Share of NYC riders who feel safe</h4>
+            <div class="bar-row"><span>On trains</span><div class="bar-track"><div class="bar" style="--v:63"></div></div><b>63%</b></div>
+            <div class="bar-row"><span>In stations</span><div class="bar-track"><div class="bar" style="--v:59"></div></div><b>59%</b></div>
+            <div class="bar-row"><span>On platforms</span><div class="bar-track"><div class="bar hot" style="--v:53"></div></div><b>53%</b></div>
+            <div class="chart-axis"><span></span><span><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></span><span></span></div>
+          </div>
+          <p>We interviewed riders about how they move through a station. Three profiles stood out.</p>
+          <div class="trio">
+            <div class="card"><h4>The Pragmatist</h4><p>“Hot, noisy, effective.” Stays alert on platforms and moves away from erratic people. Tolerates the discomfort because the subway works.</p><p class="foot"><b>Comfort</b>7 / 10</p></div>
+            <div class="card"><h4>The Guarded Native</h4><p>Stands with his back to the wall and lets crowded trains pass. Wants more police presence.</p><p class="foot"><b>Comfort</b>8 / 10, “when nothing’s going on”</p></div>
+            <div class="card"><h4>The Overloaded Navigator</h4><p>“Am I on the right train?” Heat, smell, crowds and noise spike his anxiety. Prefers the newer trains.</p><p class="foot"><b>Comfort</b>6 / 10</p></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="stage">
+        <p class="stage-tag"><b>ii.</b>Problem</p>
+        <div class="stage-body">
+          <h3>The fear lives at the platform edge</h3>
+          <p>Across interviews, the worry that came up most was being pushed or falling near the edge. That became the problem we designed for.</p>
+          <div class="hmw"><p class="eyebrow">How might we</p><p>help NYC subway riders feel safe while waiting on the platform, raising the share who feel safe there from 53% closer to the 63% who feel safe on trains, without slowing boarding or requiring staff at every station?</p></div>
+        </div>
+      </li>
+
+      <li class="stage">
+        <p class="stage-tag"><b>iii.</b>Ideation</p>
+        <div class="stage-body">
+          <h3>Three directions, scored on desirability, feasibility and viability</h3>
+          <div class="trio">
+            <div class="card">
+              <h4>Yellow pressure plates</h4>
+              <p>Sensors under the yellow edge strip flash and tell riders to step back as a train arrives, and alert the operator if someone stays on the edge or falls.</p>
+              <div class="dfv" aria-label="Desirability medium, feasibility high, viability medium">
+                <div data-l="2"><span>Desirability</span><i><span></span></i><span>Medium</span></div>
+                <div data-l="3"><span>Feasibility</span><i><span></span></i><span>High</span></div>
+                <div data-l="2"><span>Viability</span><i><span></span></i><span>Medium</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <h4>The Sub Club</h4>
+              <p>A staffed, gated members’ zone at the end of the platform, $2 a visit or a monthly pass, with part of every fee funding MTA upgrades.</p>
+              <div class="dfv" aria-label="Desirability high, feasibility low, viability high">
+                <div data-l="3"><span>Desirability</span><i><span></span></i><span>High</span></div>
+                <div data-l="1"><span>Feasibility</span><i><span></span></i><span>Low</span></div>
+                <div data-l="3"><span>Viability</span><i><span></span></i><span>High</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Modernized gates</h4>
+              <p>Small battery powered actuators that turn the barriers already in stations into gates, sold to the MTA the way OMNY was.</p>
+              <div class="dfv" aria-label="Desirability high, feasibility medium, viability high">
+                <div data-l="3"><span>Desirability</span><i><span></span></i><span>High</span></div>
+                <div data-l="2"><span>Feasibility</span><i><span></span></i><span>Medium</span></div>
+                <div data-l="3"><span>Viability</span><i><span></span></i><span>High</span></div>
+              </div>
+            </div>
+          </div>
+          <p>We benchmarked each idea against what already exists, from the MTA’s AI track intrusion pilot to Dubai Metro’s Gold Class cabins and the platform gates used in the Paris Metro.</p>
+        </div>
+      </li>
+
+      <li class="stage">
+        <p class="stage-tag"><b>iv.</b>Evaluation</p>
+        <div class="stage-body">
+          <h3>Riders placed each prototype on one scale</h3>
+          <p>We narrowed to three concepts. An alert and monitoring system using LIDAR and cameras, Boardy countdown boards along the edge, and the low tech edge barriers the MTA already installs. Each rider saw them one at a time, placed each on a scale from guiding behavior to guaranteeing protection, and then explained why.</p>
+          <div class="scale" role="img" aria-label="Rating scale results from 0, guides behavior, to 10, guarantees protection. Boardy, rider 1 at 2, riders 2 and 3 at 0. Edge barriers, rider 2 at 3, rider 1 at 5, rider 3 at 6. Alert system, riders 1 and 3 at 8, rider 2 at 9.">
+            <div class="scale-ends"><span></span><span><span>Guides behavior</span><span>Guarantees protection</span></span></div>
+            <div class="scale-row">
+              <span class="scale-name">Boardy</span>
+              <div class="track"><i class="major" style="--t:0"></i><i style="--t:1"></i><i style="--t:2"></i><i style="--t:3"></i><i style="--t:4"></i><i class="major" style="--t:5"></i><i style="--t:6"></i><i style="--t:7"></i><i style="--t:8"></i><i style="--t:9"></i><i class="major" style="--t:10"></i>
+                <span class="pip p2" style="--pos:0;--lane:0">2</span><span class="pip p3" style="--pos:0;--lane:1">3</span><span class="pip p1" style="--pos:2;--lane:0">1</span></div>
+            </div>
+            <div class="scale-row">
+              <span class="scale-name">Edge barriers</span>
+              <div class="track"><i class="major" style="--t:0"></i><i style="--t:1"></i><i style="--t:2"></i><i style="--t:3"></i><i style="--t:4"></i><i class="major" style="--t:5"></i><i style="--t:6"></i><i style="--t:7"></i><i style="--t:8"></i><i style="--t:9"></i><i class="major" style="--t:10"></i>
+                <span class="pip p2" style="--pos:3;--lane:0">2</span><span class="pip p1" style="--pos:5;--lane:0">1</span><span class="pip p3" style="--pos:6;--lane:0">3</span></div>
+            </div>
+            <div class="scale-row pick">
+              <span class="scale-name">Alert system</span>
+              <div class="track"><i class="major" style="--t:0"></i><i style="--t:1"></i><i style="--t:2"></i><i style="--t:3"></i><i style="--t:4"></i><i class="major" style="--t:5"></i><i style="--t:6"></i><i style="--t:7"></i><i style="--t:8"></i><i style="--t:9"></i><i class="major" style="--t:10"></i>
+                <span class="pip p1" style="--pos:8;--lane:0">1</span><span class="pip p3" style="--pos:8;--lane:1">3</span><span class="pip p2" style="--pos:9;--lane:0">2</span></div>
+            </div>
+            <div class="legend">
+              <span><span class="pip p1">1</span>Daily rider on the 1 train at 116th St</span>
+              <span><span class="pip p2">2</span>Rides mostly afternoons and evenings</span>
+              <span><span class="pip p3">3</span>Daily Q rider, transfers to Metro North</span>
+            </div>
+          </div>
+          <p class="result"><mark>3 of 3 riders</mark> rated the alert system most protective.</p>
+          <p class="pull">“I don’t think there’s a mechanism to prevent someone that has fallen in from being hit by a train… it shouldn’t happen to anyone.”<cite>Rider, prototype test</cite></p>
+          <p>We moved forward with the alert system and named it Spotter. It matches the root fear, it works even when no one reacts in time, and trains only stop when someone is actually on the tracks. One rider also asked whether people might push someone to test it, so keeping the system discreet became a requirement.</p>
+        </div>
+      </li>
+
+      <li class="stage">
+        <p class="stage-tag"><b>v.</b>Storyboard</p>
+        <div class="stage-body">
+          <h3>How it works, in six frames</h3>
+          <div class="gallery">
+            <figure><img src="img/spotter-frame-1.jpg" width="900" height="503" alt="A Spotter pod under the platform edge scans the track bed while riders wait"><figcaption><b>1</b>Waiting. The pod scans the track bed.</figcaption></figure>
+            <figure><img src="img/spotter-frame-2.jpg" width="900" height="503" alt="A rider trips on a loose bag strap and falls toward the tracks"><figcaption><b>2</b>The trip. A loose bag strap catches a rider’s foot.</figcaption></figure>
+            <figure><img src="img/spotter-frame-3.jpg" width="900" height="503" alt="The rider on the track is outlined as a detected person"><figcaption><b>3</b>Detected. Two sensors agree it’s a person.</figcaption></figure>
+            <figure><img src="img/spotter-frame-4.jpg" width="900" height="503" alt="Inside the train cab an alert lights up as the operator reaches for the brake"><figcaption><b>4</b>The alert. The train is told to stop.</figcaption></figure>
+            <figure><img src="img/spotter-frame-5.jpg" width="900" height="503" alt="The train brakes in the tunnel before reaching the rider"><figcaption><b>5</b>Stopped. The train halts before the rider.</figcaption></figure>
+            <figure><img src="img/spotter-frame-6.jpg" width="900" height="503" alt="Station workers pull the rider back onto the platform under an all clear sign"><figcaption><b>6</b>Helped up. The track reads all clear.</figcaption></figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="stage">
+        <p class="stage-tag"><b>vi.</b>Pitch</p>
+        <div class="stage-body">
+          <h3>The 100 word pitch</h3>
+          <div class="pitch">
+            <p class="eyebrow">Elevator pitch</p>
+            <p>Only 53% of New York subway riders feel safe on platforms, and riders we interviewed most fear ending up on the tracks. Platform doors would cost the MTA $7 billion and fit only 27% of stations.</p>
+            <p>Enter Spotter, a practical failsafe. Its cameras and LIDAR detect a person on the tracks and alert the incoming train’s operator sooner. At 30 mph, every second counts.</p>
+            <p>All three riders who evaluated Spotter rated it most protective. The MTA aims to award a two station track detection pilot by year’s end. We’re raising $2M to join it, then take on the other 470.</p>
+          </div>
+          <p>Our final design doc maps every stakeholder from train operators to the transit workers’ union, lays out the ecosystem Spotter works in, and compares it with platform doors, edge barriers and Boardy.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="learned">
+      <p class="stage-tag"><b>p.s.</b>What I learned</p>
+      <div class="diary">
+        <ol>
+          <li><b>Feeling safe is its own design problem.</b> The data showed riders feel least safe on platforms even though violent crime is rare. That pushed us toward protection that works when no one reacts in time.</li>
+          <li><b>One scale made tradeoffs visible.</b> Asking riders to place each prototype between guiding behavior and guaranteeing protection told us more than asking which one they liked.</li>
+          <li><b>Design for misuse early.</b> A single rider question about people testing the system turned discretion into a core requirement.</li>
+        </ol>
+        <p class="sig">Jacqline</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Jacqline Geng · Columbia Business School and Columbia Engineering · MBA × MS in AI, Class of 2028</p>
+    <p><a href="https://jacqlinegeng.me/#projects">Back to jacqlinegeng.me</a></p>
+  </div>
+</footer>
+</body>
+</html>
