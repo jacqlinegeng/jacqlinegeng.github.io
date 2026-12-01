@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<title>Non-Model Risk KRI Dashboard</title>
+<meta name="description" content="A recreation, with simulated data, of the Power BI non-model risk KRI dashboard Jacqline Geng designed and launched at Deloitte. The original is client work, so names are generic and every number is random.">
+<meta property="og:title" content="Non-Model Risk KRI Dashboard">
+<meta property="og:description" content="A recreation, with simulated data, of the Power BI non-model risk KRI dashboard Jacqline Geng designed and launched at Deloitte. The original is client work, so names are generic and every number is random.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jacqlinegeng.me/kri-dashboard/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a short note, then a Power BI style report canvas (banner, slicers, page, page tabs), then how it was built.
+   Deliberately light only, like a Power BI report, with every color set explicitly. */
+:root {
+  color-scheme: light;
+  --page: #eceff3; --canvas: #ffffff; --ink: #1d2330; --muted: #5b6474; --line: #dde2e9; --soft: #f5f7fa;
+  --brand: #1f3a68; --brand-ink: #ffffff; --brand-soft: #e6ecf6;
+  --g: #1e7d3a; --g-bg: #dff1e3; --a: #8a5a00; --a-dot: #e6a000; --a-bg: #fff0c7; --r: #b3261e; --r-dot: #d93025; --r-bg: #fbe1de;
+  --tier-h: #1f3a68; --tier-m: #5b7fb8; --tier-l: #a9bfe0; --tier-u: #c9ced6;
+  --note-bg: #fff7e0; --note-line: #ecd28c; --note-ink: #5e4500;
+  --f-ui: "Segoe UI", "Noto Sans", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--ink); font: 14px/1.5 var(--f-ui); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 24px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.eyebrow { font: 500 0.72rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.intro { display: grid; gap: 10px; }
+.intro h1 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+.note { display: flex; gap: 12px; align-items: flex-start; background: var(--note-bg); border: 1px solid var(--note-line); color: var(--note-ink); border-radius: 8px; padding: 12px 14px; max-width: 900px; }
+.note .tag { font: 600 0.68rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; border: 1.5px solid currentColor; border-radius: 4px; padding: 5px 6px; white-space: nowrap; }
+
+/* ---------- report canvas ---------- */
+.report { background: var(--canvas); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 1px 3px rgba(20, 30, 50, .08); overflow: hidden; min-width: 0; }
+.banner { background: var(--brand); color: var(--brand-ink); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 12px 18px; }
+.banner h2 { font-size: 1.15rem; font-weight: 600; }
+.banner .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 0.82rem; }
+.banner code { font: 0.78rem var(--f-mono); background: rgba(255,255,255,.14); border-radius: 3px; padding: 2px 6px; }
+.banner button { font: 600 0.8rem var(--f-ui); color: var(--brand); background: var(--brand-ink); border: 0; border-radius: 3px; padding: 6px 12px; cursor: pointer; }
+.slicers { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--soft); }
+.slicer { display: grid; gap: 4px; min-width: 0; }
+.slicer > span { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+.slicer select { font: 0.86rem var(--f-ui); color: var(--ink); background: var(--canvas); border: 1px solid #c3cad5; border-radius: 2px; padding: 6px 8px; min-width: 190px; max-width: 100%; }
+.seg { display: flex; border: 1px solid #c3cad5; border-radius: 2px; overflow: hidden; background: var(--canvas); }
+.seg button { font: 0.84rem var(--f-ui); color: var(--ink); background: transparent; border: 0; border-right: 1px solid #c3cad5; padding: 6px 10px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
+.reset { font: 0.82rem var(--f-ui); color: var(--brand); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 6px 2px; }
+.body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.pagewrap { padding: 18px; min-height: 420px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.vis { border: 1px solid var(--line); border-radius: 2px; padding: 12px 14px; min-width: 0; display: grid; gap: 10px; align-content: start; }
+.vis h3 { font-size: 0.92rem; font-weight: 600; }
+.vis .sub { font-size: 0.78rem; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 860px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card .num { font-size: 1.9rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.card .lbl { font-size: 0.8rem; color: var(--muted); }
+.card .delta { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mkri { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 960px) { .mkri { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mk { border: 1px solid var(--line); border-left-width: 5px; border-radius: 2px; padding: 10px 12px; display: grid; gap: 4px; min-width: 0; }
+.mk.g { border-left-color: var(--g); } .mk.a { border-left-color: var(--a-dot); } .mk.r { border-left-color: var(--r-dot); }
+.mk b { font-size: 0.86rem; }
+.mk span { font-size: 0.78rem; color: var(--muted); }
+
+.tw { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+thead th { font-size: 0.74rem; font-weight: 600; color: var(--muted); background: var(--soft); border-bottom: 1px solid #c3cad5; }
+td.n, th.n { text-align: right; }
+td.cat { color: var(--muted); }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 600; border-radius: 999px; padding: 2px 9px 2px 7px; }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.chip.g { background: var(--g-bg); color: var(--g); } .chip.a { background: var(--a-bg); color: var(--a); } .chip.r { background: var(--r-bg); color: var(--r); }
+.arrow { font-size: 0.78rem; white-space: nowrap; }
+.arrow.worse { color: var(--r); } .arrow.better { color: var(--g); } .arrow.flat { color: var(--muted); }
+td.cell { text-align: center; }
+td.cell.g { background: var(--g-bg); } td.cell.a { background: var(--a-bg); } td.cell.r { background: var(--r-bg); }
+td.cell .v { font-weight: 600; }
+td.cell .t { display: block; font-size: 0.7rem; }
+.letter { font: 600 0.72rem var(--f-mono); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+
+.bars { display: grid; gap: 8px; }
+.bar-row { display: grid; grid-template-columns: 190px minmax(0, 1fr) 56px; gap: 10px; align-items: center; font-size: 0.82rem; }
+@media (max-width: 600px) { .bar-row { grid-template-columns: 110px minmax(0, 1fr) 44px; } }
+.bar { display: flex; height: 20px; gap: 2px; min-width: 0; }
+.bar i { display: block; height: 100%; }
+.bar i:first-child { border-radius: 3px 0 0 3px; } .bar i:last-child { border-radius: 0 3px 3px 0; }
+.bar-row .tot { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--line); background: var(--soft); padding: 0 10px; }
+.tabs button { font: 0.84rem var(--f-ui); color: var(--muted); background: transparent; border: 0; border-top: 3px solid transparent; padding: 9px 14px 10px; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; border-top-color: var(--brand); background: var(--canvas); }
+
+.guide { position: absolute; top: 0; right: 0; bottom: 0; width: min(360px, 100%); background: var(--canvas); border-left: 1px solid var(--line); box-shadow: -6px 0 18px rgba(20,30,50,.08); padding: 16px 18px; overflow-y: auto; display: grid; gap: 10px; align-content: start; font-size: 0.86rem; z-index: 5; }
+.guide h3 { font-size: 1rem; }
+.guide ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.guide .close { justify-self: end; font: 600 0.8rem var(--f-ui); background: none; border: 1px solid var(--line); border-radius: 3px; padding: 4px 10px; cursor: pointer; color: var(--ink); }
+
+/* ---------- notes under the canvas ---------- */
+.notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 860px) { .notes { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--canvas); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.panel h2 { font-size: 1.1rem; }
+.panel ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; color: var(--muted); }
+.panel ul b { color: var(--ink); font-weight: 600; }
+.map td, .map th { white-space: normal; }
+.foot { color: var(--muted); font-size: 0.8rem; }
+:focus-visible { outline: 2.5px solid var(--brand); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <span class="eyebrow">Work sample · Recreated with simulated data</span>
+    <h1>Non-Model Risk KRI Dashboard</h1>
+    <div class="note" role="note"><span class="tag">Simulated</span>
+      <p>I designed and launched this Power BI dashboard at Deloitte for the non-model risk team at a top 10 North American bank, and I wanted to show what it actually looked like and how it worked. It was a client project, so I can't share the real thing. This is a recreation: the pages, filters, thresholds and trend logic follow the original, but the visuals are redrawn, the business line and entity names are generic, and every number is randomly generated.</p>
+    </div>
+  </header>
+
+  <section class="report" aria-label="Dashboard recreation">
+    <div class="banner">
+      <h2>Non-Model Risk KRI Dashboard</h2>
+      <div class="meta"><span>Reporting month <b id="asof">March 2026</b></span><code id="srcfile">NM Master Inventory 20260331.xlsx</code><button type="button" id="guideBtn" aria-expanded="false">Guide</button></div>
+    </div>
+    <div class="slicers" aria-label="Filters">
+      <label class="slicer"><span>Line of business</span><select id="fLob"></select></label>
+      <label class="slicer"><span>Legal entity</span><select id="fLe"></select></label>
+      <div class="slicer"><span id="usLbl">US-Impacting/Non US-Impacting</span><div class="seg" role="group" aria-labelledby="usLbl" id="fUs"></div></div>
+      <button class="reset" type="button" id="reset">Clear filters</button>
+    </div>
+    <div class="body">
+      <div class="pagewrap" id="page" aria-live="polite"></div>
+      <aside class="guide" id="guide" hidden aria-label="How to read this dashboard">
+        <button class="close" type="button" id="guideClose">Close</button>
+        <h3>How to read this dashboard</h3>
+        <ul>
+          <li><b>Status.</b> Each KRI has a threshold and a limit. Green is at or under the threshold, amber is over the threshold but within the limit, red is over the limit.</li>
+          <li><b>M-KRI status</b> is the worst status among the KRIs in that category.</li>
+          <li><b>Arrows</b> compare this month with the prior month for the same filters. Every KRI here is better when lower, so an upward arrow is shown in red.</li>
+          <li><b>Thresholds by business line.</b> Count based KRIs use thresholds scaled to each business line's share of the inventory; percentage KRIs use the same threshold everywhere.</li>
+          <li><b>Small business lines</b> with fewer than 50 non-models are grouped into Other so the matrices stay readable.</li>
+          <li><b>Reporting month</b> is read from the source file name, so the banner updates when next month's file is dropped in.</li>
+        </ul>
+      </aside>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Report pages" id="tabs"></nav>
+  </section>
+
+  <section class="notes">
+    <div class="panel">
+      <h2>How the original was built</h2>
+      <ul>
+        <li><b>Data model.</b> Built in Power BI from six or more monthly inventory feeds, including QA/QC results and adverse findings, loaded as a current month and a prior month file so the trend arrows work without maintaining an append query.</li>
+        <li><b>Logic in DAX.</b> Measures for each KRI, threshold and limit lookups from a separate thresholds table by business line, color score measures that drive the red, amber and green formatting, and percentage display handled apart from the underlying decimals.</li>
+        <li><b>Built for the reader.</b> A summary page for the VP of Risk and Governance and the Director of Non-Model Risk Management, with drill-downs by business line, legal entity and risk tier for the people who follow up.</li>
+        <li><b>Adoption.</b> I wrote a product guide that taught reviewers how to read and filter each view (250+ user impressions), and the dashboard replaced a report the team used to assemble by hand. It is now used in every non-model risk review.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>What carries over to a 50-state policy dashboard</h2>
+      <div class="tw"><table class="map">
+        <thead><tr><th>In this dashboard</th><th>In a prenatal drug policy dashboard</th></tr></thead>
+        <tbody>
+          <tr><td>Business lines and legal entities</td><td>States</td></tr>
+          <tr><td>Five M-KRI categories</td><td>Policy domains such as criminalization, child abuse definitions, parental rights and priority treatment</td></tr>
+          <tr><td>KRIs with thresholds and statuses</td><td>Coded policy questions with their responses and citations</td></tr>
+          <tr><td>Month-over-month arrows</td><td>Effective dates and how laws changed over time</td></tr>
+          <tr><td>Product guide for reviewers</td><td>A plain-language guide for advocates, researchers and the public</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <p class="foot">Recreated by Jacqline Geng, MS in Artificial Intelligence and Machine Learning, Columbia Engineering. Simulated data only; no client information.</p>
+</div>
+
+<script>
+(() => {
+  // ---------- simulated inventory (seeded, so every visit shows the same numbers) ----------
+  let seed = 31032026;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pick = (arr, w) => { let x = rnd() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < arr.length; i++) { x -= w[i]; if (x < 0) return arr[i]; } return arr[arr.length - 1]; };
+
+  const LOBS = [ // name, size, how risky its inventory is (1 = average)
+    ['Retail Banking', 520, 1.1], ['Commercial Banking', 380, 0.8], ['Wealth Management', 310, 1.4], ['Capital Markets', 290, 1.7],
+    ['Finance', 240, 0.6], ['Technology & Operations', 210, 1.2], ['Treasury', 180, 0.7], ['Risk Management', 160, 0.5],
+    ['Insurance', 42, 1.5], ['Legal & Compliance', 36, 0.9], ['Corporate Strategy', 22, 1.3],
+  ];
+  const LES = ['LE A · Holding company', 'LE B · National bank', 'LE C · Broker-dealer', 'LE D · Branch'];
+  const TIERS = ['High', 'Medium', 'Low', 'Untiered'];
+
+  function inventory(scale, drift) {
+    const rows = [];
+    LOBS.forEach(([lob, size, risk], li) => {
+      const f = risk * (drift ? drift[li] : 1);
+      const n = Math.round(size * scale);
+      for (let i = 0; i < n; i++) {
+        const tier = pick(TIERS, [18, 37, 42, 3 * f]);
+        const qaTested = rnd() < 0.35, itTested = rnd() < 0.2;
+        const open = rnd() < 0.018 * f ? 1 + (rnd() < 0.25 ? 1 : 0) : 0;
+        rows.push({
+          lob, le: pick(LES, [40, 35, 15, 10]), us: rnd() < 0.7, tier,
+          dq: rnd() < 0.032 * f, untiered: tier === 'Untiered',
+          idOver: rnd() < 0.022 * f, regOver: rnd() < 0.015 * f, ctrlOver: rnd() < 0.016 * f,
+          qaTested, qaFail: qaTested && rnd() < 0.055 * f, itTested, itFail: itTested && rnd() < 0.05 * f,
+          exc: rnd() < 0.03 * f, open, overdue: open && rnd() < 0.3 * f ? 1 : 0,
+        });
+      }
+    });
+    return rows;
+  }
+  const CUR = inventory(1, null);
+  const PRI = inventory(0.97, LOBS.map(() => 0.8 + rnd() * 0.45));
+
+  // dynamic grouping: business lines under 50 non-models roll into Other
+  const counts = {}; CUR.forEach((r) => { counts[r.lob] = (counts[r.lob] || 0) + 1; });
+  const small = Object.keys(counts).filter((k) => counts[k] < 50);
+  const groupOf = (lob) => small.includes(lob) ? `Other (${small.length} lines)` : lob;
+  [CUR, PRI].forEach((rows) => rows.forEach((r) => { r.grp = groupOf(r.lob); }));
+  const GROUPS = [...new Set(CUR.map((r) => r.grp))].sort((a, b) => (a.startsWith('Other') ? 1 : b.startsWith('Other') ? -1 : counts[b] - counts[a]));
+
+  // ---------- KRI definitions: value function, threshold, limit, unit ----------
+  const sum = (rows, k) => rows.reduce((a, r) => a + (r[k] ? (r[k] === true ? 1 : r[k]) : 0), 0);
+  const pct = (num, den) => (den ? num / den : 0);
+  const KRIS = [
+    { id: 'af1', cat: 'Adverse Findings', name: 'Open adverse findings', unit: 'count', thr: 40, lim: 60, f: (r) => sum(r, 'open') },
+    { id: 'af2', cat: 'Adverse Findings', name: 'Adverse findings past due', unit: 'count', thr: 10, lim: 18, f: (r) => sum(r, 'overdue') },
+    { id: 'il1', cat: 'Inventory Landscaping', name: 'Data quality exceptions', unit: 'pct', thr: 0.03, lim: 0.05, f: (r) => pct(sum(r, 'dq'), r.length) },
+    { id: 'il2', cat: 'Inventory Landscaping', name: 'Risk tiering incomplete', unit: 'pct', thr: 0.03, lim: 0.05, f: (r) => pct(sum(r, 'untiered'), r.length) },
+    { id: 'po1', cat: 'Program Overdue', name: 'Identification overdue', unit: 'pct', thr: 0.02, lim: 0.04, f: (r) => pct(sum(r, 'idOver'), r.length) },
+    { id: 'po2', cat: 'Program Overdue', name: 'Registration overdue', unit: 'count', thr: 30, lim: 50, f: (r) => sum(r, 'regOver') },
+    { id: 'po3', cat: 'Program Overdue', name: 'Control implementation overdue', unit: 'count', thr: 35, lim: 55, f: (r) => sum(r, 'ctrlOver') },
+    { id: 'qa1', cat: 'Compliance & QA/QC Failure Rate', name: 'QA/QC failure rate', unit: 'pct', thr: 0.05, lim: 0.1, f: (r) => pct(sum(r, 'qaFail'), sum(r, 'qaTested')) },
+    { id: 'qa2', cat: 'Compliance & QA/QC Failure Rate', name: 'Independent testing failure rate', unit: 'pct', thr: 0.05, lim: 0.1, f: (r) => pct(sum(r, 'itFail'), sum(r, 'itTested')) },
+    { id: 'pe1', cat: 'Policy Exceptions', name: 'Non-models under policy exception', unit: 'pct', thr: 0.03, lim: 0.05, f: (r) => pct(sum(r, 'exc'), r.length) },
+  ];
+  const CATS = [...new Set(KRIS.map((k) => k.cat))];
+
+  // count thresholds scale with the scope's share of the inventory; percentages do not
+  function limits(k, rows) {
+    if (k.unit === 'pct') return [k.thr, k.lim];
+    const share = Math.max(rows.length / CUR.length, 0.001);
+    return [Math.max(1, Math.ceil(k.thr * share)), Math.max(2, Math.ceil(k.lim * share))];
+  }
+  const status = (v, [t, l]) => (v > l ? 'r' : v > t ? 'a' : 'g');
+  const WORD = { g: 'Green', a: 'Amber', r: 'Red' };
+  const rank = { g: 0, a: 1, r: 2 };
+  const fmt = (k, v) => (k.unit === 'pct' ? `${(v * 100).toFixed(1)}%` : Math.round(v).toLocaleString());
+  function trend(k, cur, pri) {
+    const d = cur - pri, eps = k.unit === 'pct' ? 0.0005 : 0.5;
+    if (Math.abs(d) < eps) return { cls: 'flat', sym: '▬', txt: 'no change' };
+    const mag = k.unit === 'pct' ? `${Math.abs(d * 100).toFixed(1)} pts` : Math.abs(Math.round(d));
+    return d > 0 ? { cls: 'worse', sym: '▲', txt: `up ${mag}` } : { cls: 'better', sym: '▼', txt: `down ${mag}` };
+  }
+
+  // ---------- filters ----------
+  const F = { lob: 'All', le: 'All', us: 'All' };
+  const apply = (rows, extra = {}) => rows.filter((r) => {
+    const f = { ...F, ...extra };
+    return (f.lob === 'All' || r.grp === f.lob) && (f.le === 'All' || r.le === f.le) && (f.us === 'All' || (f.us === 'US-Impacting') === r.us);
+  });
+  const $ = (id) => document.getElementById(id);
+  $('fLob').innerHTML = ['All', ...GROUPS].map((g) => `<option value="${g}">${g === 'All' ? 'All business lines' : g}</option>`).join('');
+  $('fLe').innerHTML = ['All', ...LES].map((g) => `<option value="${g}">${g === 'All' ? 'All legal entities' : g}</option>`).join('');
+  $('fUs').innerHTML = ['All', 'US-Impacting', 'Non US-Impacting'].map((v) => `<button type="button" data-v="${v}">${v}</button>`).join('');
+  $('fLob').addEventListener('change', (e) => { F.lob = e.target.value; render(); });
+  $('fLe').addEventListener('change', (e) => { F.le = e.target.value; render(); });
+  $('fUs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { F.us = b.dataset.v; render(); } });
+  $('reset').addEventListener('click', () => { F.lob = F.le = F.us = 'All'; $('fLob').value = 'All'; $('fLe').value = 'All'; render(); });
+  const openGuide = (open) => { $('guide').hidden = !open; $('guideBtn').setAttribute('aria-expanded', open); };
+  $('guideBtn').addEventListener('click', () => openGuide($('guide').hidden));
+  $('guideClose').addEventListener('click', () => openGuide(false));
+
+  // reporting month comes from the file name, as in the original
+  const m = $('srcfile').textContent.match(/(\d{4})(\d{2})(\d{2})\.xlsx$/);
+  if (m) $('asof').textContent = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+  // ---------- pages ----------
+  const PAGES = [
+    { id: 'summary', name: 'NM Dashboard' }, { id: 'mkri-lob', name: 'M-KRI by LOB' }, { id: 'kri-lob', name: 'KRI by LOB' },
+    { id: 'kri-le', name: 'KRI by LE' }, { id: 'lob-risk', name: 'LOB by Risk' },
+  ];
+  let page = 'summary';
+  $('tabs').innerHTML = PAGES.map((p) => `<button type="button" role="tab" data-p="${p.id}">${p.name}</button>`).join('');
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { page = b.dataset.p; render(); } });
+
+  const legendRAG = `<div class="legend"><span><i style="background:var(--g-bg);border:1px solid var(--g)"></i>Green, at or under threshold</span><span><i style="background:var(--a-bg);border:1px solid var(--a-dot)"></i>Amber, over threshold</span><span><i style="background:var(--r-bg);border:1px solid var(--r-dot)"></i>Red, over limit</span><span class="arrows">▲ worse than prior month · ▼ better · ▬ no change</span></div>`;
+  const scopeText = () => [F.lob !== 'All' ? F.lob : 'All business lines', F.le !== 'All' ? F.le : 'all legal entities', F.us !== 'All' ? F.us : 'US and non-US'].join(' · ');
+
+  function summary() {
+    const cur = apply(CUR), pri = apply(PRI);
+    const rows = KRIS.map((k) => { const lt = limits(k, cur); const v = k.f(cur); return { k, v, lt, st: status(v, lt), tr: trend(k, v, k.f(pri)) }; });
+    const red = rows.filter((r) => r.st === 'r').length, amber = rows.filter((r) => r.st === 'a').length;
+    const high = cur.filter((r) => r.tier === 'High').length, highP = pri.filter((r) => r.tier === 'High').length;
+    const card = (num, lbl, delta) => `<div class="vis card"><span class="num">${num}</span><span class="lbl">${lbl}</span>${delta ? `<span class="delta">${delta}</span>` : ''}</div>`;
+    const dl = (a, b) => { const d = a - b; return `${d >= 0 ? '+' : ''}${d.toLocaleString()} vs prior month`; };
+    const cats = CATS.map((c) => {
+      const rs = rows.filter((r) => r.k.cat === c);
+      const worst = rs.reduce((w, r) => (rank[r.st] > rank[w] ? r.st : w), 'g');
+      const breached = rs.filter((r) => r.st !== 'g').length;
+      return `<div class="mk ${worst}"><b>${c}</b><span><span class="chip ${worst}">${WORD[worst]}</span></span><span>${breached} of ${rs.length} KRI${rs.length > 1 ? 's' : ''} over threshold</span></div>`;
+    }).join('');
+    return `
+      <div class="cards">
+        ${card(cur.length.toLocaleString(), 'Non-models in inventory', dl(cur.length, pri.length))}
+        ${card(high.toLocaleString(), 'High risk tier', dl(high, highP))}
+        ${card(red, 'KRIs over limit', `${amber} more over threshold`)}
+        ${card(`${Math.round(100 * cur.filter((r) => r.us).length / Math.max(cur.length, 1))}%`, 'US-Impacting', '')}
+      </div>
+      <div class="vis"><h3>M-KRI status</h3><div class="mkri">${cats}</div></div>
+      <div class="vis"><h3>KRI summary</h3><span class="sub">${scopeText()}</span>
+        <div class="tw"><table><thead><tr><th>KRI</th><th>M-KRI category</th><th class="n">Actual</th><th class="n">Threshold</th><th class="n">Limit</th><th>Status</th><th>Trend</th></tr></thead><tbody>
+        ${rows.map((r) => `<tr><td>${r.k.name}</td><td class="cat">${r.k.cat}</td><td class="n">${fmt(r.k, r.v)}</td><td class="n">${fmt(r.k, r.lt[0])}</td><td class="n">${fmt(r.k, r.lt[1])}</td><td><span class="chip ${r.st}">${WORD[r.st]}</span></td><td><span class="arrow ${r.tr.cls}" title="${r.tr.txt}">${r.tr.sym} ${r.tr.txt}</span></td></tr>`).join('')}
+        </tbody></table></div>${legendRAG}</div>`;
+  }
+
+  function matrix(dim, values, title, withValues) {
+    const cols = values.filter((v) => (dim === 'grp' ? F.lob === 'All' || F.lob === v : F.le === 'All' || F.le === v));
+    const head = `<tr><th>${withValues ? 'KRI' : 'M-KRI category'}</th>${cols.map((c) => `<th class="n" style="text-align:center;white-space:normal;min-width:96px">${c}</th>`).join('')}</tr>`;
+    let body;
+    if (withValues) {
+      body = KRIS.map((k) => `<tr><td>${k.name}</td>${cols.map((c) => {
+        const cur = apply(CUR, { [dim === 'grp' ? 'lob' : 'le']: c }), pri = apply(PRI, { [dim === 'grp' ? 'lob' : 'le']: c });
+        const v = k.f(cur), lt = limits(k, cur), st = status(v, lt), tr = trend(k, v, k.f(pri));
+        return `<td class="cell ${st}" title="${k.name}, ${c}: ${fmt(k, v)} (${WORD[st]}; threshold ${fmt(k, lt[0])}, limit ${fmt(k, lt[1])}; ${tr.txt})"><span class="v">${fmt(k, v)}</span> <span class="arrow ${tr.cls}">${tr.sym}</span><span class="t letter">${WORD[st]}</span></td>`;
+      }).join('')}</tr>`).join('');
+    } else {
+      body = CATS.map((cat) => `<tr><td>${cat}</td>${cols.map((c) => {
+        const cur = apply(CUR, { lob: c });
+        const st = KRIS.filter((k) => k.cat === cat).map((k) => status(k.f(cur), limits(k, cur))).reduce((w, s) => (rank[s] > rank[w] ? s : w), 'g');
+        return `<td class="cell ${st}" title="${cat}, ${c}: ${WORD[st]}"><span class="letter">${WORD[st]}</span></td>`;
+      }).join('')}</tr>`).join('');
+    }
+    return `<div class="vis"><h3>${title}</h3><span class="sub">${scopeText()}${withValues ? '. Hover a cell for its threshold, limit and change.' : '. Each cell shows the worst KRI status in that category.'}</span><div class="tw"><table>${'<thead>' + head + '</thead><tbody>' + body + '</tbody>'}</table></div>${withValues ? legendRAG : legendRAG.replace(/<span class="arrows">[^<]*<\/span>/, '')}</div>`;
+  }
+
+  function lobRisk() {
+    const cur = apply(CUR);
+    const groups = GROUPS.filter((g) => F.lob === 'All' || F.lob === g);
+    const max = Math.max(1, ...groups.map((g) => cur.filter((r) => r.grp === g).length));
+    const col = { High: 'var(--tier-h)', Medium: 'var(--tier-m)', Low: 'var(--tier-l)', Untiered: 'var(--tier-u)' };
+    const rows = groups.map((g) => {
+      const rs = cur.filter((r) => r.grp === g);
+      const segs = TIERS.map((t) => { const n = rs.filter((r) => r.tier === t).length; return n ? `<i style="width:${(100 * n) / max}%;background:${col[t]}" title="${g}, ${t}: ${n}"></i>` : ''; }).join('');
+      return `<div class="bar-row"><span>${g}</span><div class="bar">${segs}</div><span class="tot">${rs.length.toLocaleString()}</span></div>`;
+    }).join('');
+    const tbl = `<div class="tw"><table><thead><tr><th>Business line</th>${TIERS.map((t) => `<th class="n">${t}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${groups.map((g) => { const rs = cur.filter((r) => r.grp === g); return `<tr><td>${g}</td>${TIERS.map((t) => `<td class="n">${rs.filter((r) => r.tier === t).length}</td>`).join('')}<td class="n">${rs.length}</td></tr>`; }).join('')}</tbody></table></div>`;
+    return `<div class="vis"><h3>Inventory by business line and risk tier</h3><span class="sub">${scopeText()}</span>
+      <div class="legend">${TIERS.map((t) => `<span><i style="background:${col[t]}"></i>${t}</span>`).join('')}</div><div class="bars">${rows}</div></div>
+      <div class="vis"><h3>Counts</h3>${tbl}</div>`;
+  }
+
+  function render() {
+    $('fUs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === F.us));
+    $('tabs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', b.dataset.p === page));
+    const html = page === 'summary' ? summary()
+      : page === 'mkri-lob' ? matrix('grp', GROUPS, 'M-KRI status by line of business', false)
+      : page === 'kri-lob' ? matrix('grp', GROUPS, 'KRI by line of business', true)
+      : page === 'kri-le' ? matrix('le', LES, 'KRI by legal entity', true)
+      : lobRisk();
+    $('page').innerHTML = html;
+  }
+  render();
+})();
+</script>
+</body>
+</html>
