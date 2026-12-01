@@ -48,6 +48,16 @@ export function loadContent() {
 
   window.PROJECTS = [
     {
+      id: "kri-dashboard", title: "KRI Dashboard", year: "2026", tag: "Deloitte · recreation",
+      desc: "A recreation of the Power BI risk dashboard I designed and launched at Deloitte for a top 10 North American bank. The original is client work, so this version runs on simulated data with generic names, but the pages, filters, and threshold logic are the same.",
+      tech: ["Power BI", "DAX", "Data modeling", "Dashboard design"], link: "/kri-dashboard/index.html"
+    },
+        {
+      id: "compose-trace", title: "Compose Trace", year: "2026", tag: "Research tooling",
+      desc: "A Chrome extension for studying how people write with AI suggestions on Reddit and X. Each participant is randomly assigned to autocomplete, alternative viewpoints, or no help, and every suggestion they see, accept, or edit is logged to Supabase for analysis.",
+      tech: ["Chrome MV3", "JavaScript", "Supabase", "Python"], link: "https://github.com/jacqlinegeng/compose-trace"
+    },
+    {
       id: "hcdi", title: "Human Centered Design", year: "2026", tag: "Columbia · HCDI",
       desc: "Coursework from Human Centered Design & Innovation at Columbia. A shoe designed around one classmate, then Spotter, a sensor system that alerts the incoming train when someone falls onto the subway tracks.",
       tech: ["User research", "Sketching", "Prototyping", "Storyboarding"], link: "/hcdi/index.html"
