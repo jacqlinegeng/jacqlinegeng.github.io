@@ -8,39 +8,27 @@ export function loadContent() {
   /* ============ Content ============ */
 
   window.ABOUT = {
-    // greeting — 你好 gets the Chinese handwriting font
-    greeting: 'hello / bonjour / <span class="zh">你好</span>,',
-    // diary entry — arrays of segments; segments with href become dotted links
-    entry: [
-      [
-        { t: "I'm a consultant by day and a builder by night. I make tools at the intersection of AI, financial systems, and creativity, currently through " },
-        { t: "Genesis Labs", href: "https://genesislabs.vc" },
-        { t: ", an experimental studio I founded in 2025." }
-      ],
-      [
-        { t: "These days I'm reading Feynman, writing on " },
-        { t: "Substack", href: "https://incosmicdust.substack.com/" },
-        { t: ", and shipping " },
-        { t: "Genesis", href: "https://genesislabs.vc" },
-        { t: ". Trying to close more tabs than I open." }
-      ],
-      [
-        { t: "Grow, glow, flow. First principles, always." }
-      ]
+    lines: [
+      "hello / bonjour / 你好,",
+      "I build AI tools for financial teams at Genesis Labs.",
+      "I’m studying business and engineering at Columbia in New York.",
+      "",
+      "These days I'm reading Feynman, writing on Substack, and learning Blender. Trying to close more tabs than I open.",
+      "",
+      "Grow, glow, flow. First principles, always.",
     ],
-    signature: "— Jacqline",
-    facts: [
-      { k: "based in", v: "Toronto / New York" },
-      { k: "now", v: "Financial Engineering, Deloitte" },
-      { k: "founder", v: "Genesis Labs, est. 2025" },
-      { k: "writing at", v: "incosmicdust" }
+    tags: [
+      ["Based in", "New York City"],
+      ["Route", "NYC ↔ Vancouver"],
+      ["Founder", "Genesis Labs"],
+      ["Columbia", "MBA × MS"],
     ],
     photos: ["/assets/pb-1.png", "/assets/pb-2.png", "/assets/pb-3.png"]
   };
 
   window.EXPERIENCE = [
     { period: "2025 — now",  role: "Founder", org: "Genesis Labs", note: "AI workflow systems for financial institutions and fintech. Intelligent infrastructure across fintech, risk, and compliance.", highlight: true },
-    { period: "2023 — now",  role: "Senior Consultant, Financial Engineering & Modelling", org: "Deloitte", note: "Risk and compliance strategy for Fortune 500 tech and finance clients. AI literacy workshops and national reports." },
+    { period: "2023 — 2026",  role: "Senior Consultant, Financial Engineering & Modelling", org: "Deloitte", note: "Risk and compliance strategy for Fortune 500 tech and finance clients. AI literacy workshops and national reports." },
     { period: "2019 — 2022", role: "Consultant", org: "Deloitte", note: "Risk compliance assessments across tech and finance portfolios." },
     { period: "2025",        role: "AI Business Fellow", org: "Perplexity", note: "Pilot work on Enterprise Pro and Comet." },
     { period: "2022 — 2023", role: "Developer Relations", org: "thirdweb", note: "12k+ monthly developers. Technical content, docs, onboarding workshops." }

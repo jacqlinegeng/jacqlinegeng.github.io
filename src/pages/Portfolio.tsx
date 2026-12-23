@@ -51,6 +51,17 @@ const Portfolio = () => {
           </div>
 
           <div className="side-foot">
+            <div className="settings">
+              <button type="button" id="mode">
+                <svg viewBox="0 0 24 24" aria-hidden="true" />
+                <span />
+              </button>
+              <button type="button" id="falling" aria-label="Falling petals" title="Falling petals">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19Q1 6 16 3l-1 4 5-2Q22 19 5 19ZM3 22l10-11" />
+                </svg>
+              </button>
+            </div>
             <div className="back-term" id="back-term">
               <span>↩</span>
               <span>back to terminal</span>
@@ -63,6 +74,7 @@ const Portfolio = () => {
           <div id="page-content"></div>
         </main>
       </div>
+      <div id="petals" aria-hidden="true" />
     </>
   );
 };

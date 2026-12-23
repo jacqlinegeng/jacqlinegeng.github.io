@@ -1,0 +1,335 @@
+.library .read-sec {
+  margin-bottom: 45px;
+}
+.case {
+  display: grid;
+  gap: 24px;
+}
+.plank {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  position: relative;
+  padding: 24px 18px 0;
+  min-height: 266px;
+  margin-bottom: 18px;
+  background: linear-gradient(to top, #6a442d21, transparent 28%, transparent);
+  border-radius: 6px;
+}
+.plank:before,
+.plank:after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.plank:before {
+  bottom: -5px;
+  left: -2px;
+  right: -2px;
+  height: 17px;
+  clip-path: polygon(1.3% 0, 98.7% 0, 100% 100%, 0 100%);
+  background: linear-gradient(#947051, #ceaa84 80%);
+  box-shadow: inset 0 2px 2px #72442b60;
+}
+.plank:after {
+  left: -2px;
+  right: -2px;
+  bottom: -18px;
+  height: 14px;
+  border-radius: 1px 1px 3px 3px;
+  background:
+    linear-gradient(#ffffff55, transparent 16%, #512e1e26 88%, #603b2355),
+    repeating-linear-gradient(
+      179.6deg,
+      #b98e6766 0,
+      #e9c79866 2px,
+      #94704d55 3px,
+      #e6bc8b44 5px
+    ),
+    #bc946d;
+  box-shadow:
+    0 2px 3px #281b1424,
+    0 13px 18px -8px #482d2070;
+}
+.night .plank:before,
+.night .plank:after {
+  filter: brightness(0.62) saturate(0.8);
+}
+.case:not(.all) .plank:not(:first-child) {
+  display: none;
+}
+.slot {
+  position: relative;
+  flex: none;
+  width: var(--size);
+  height: var(--tall);
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.32s var(--ease);
+  transform-origin: bottom left;
+  box-shadow: 3px 1px 4px #150e093a;
+}
+.slot.displayed {
+  width: 140px;
+}
+.slot:hover,
+.slot:focus-visible {
+  transform: translateY(-10px) rotate(-1.4deg);
+  z-index: 4;
+  box-shadow: 5px 10px 10px #20171640;
+}
+.slot:focus-visible {
+  outline: 3px solid var(--lav-deep);
+  outline-offset: 3px;
+}
+.volume {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: var(--height);
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+  transform: rotateY(90deg);
+  pointer-events: none;
+}
+.displayed .volume {
+  transform: rotateY(0);
+}
+.cover,
+.binding {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--cloth);
+  background-image: var(--grain);
+  color: #fff2d8;
+  backface-visibility: hidden;
+  height: 100%;
+}
+.binding {
+  width: var(--width);
+  transform-origin: left;
+  transform: rotateY(-90deg);
+  border-radius: 4px 4px 3px 3px;
+  background-image:
+    linear-gradient(
+      90deg,
+      #130c0c63,
+      #ffffff19 12%,
+      transparent 35%,
+      #0001 77%,
+      #170e115e
+    ),
+    var(--grain);
+  box-shadow:
+    inset 0 2px 2px #ffffff3b,
+    inset 0 -3px 4px #0b040a3d;
+}
+.binding:before,
+.binding:after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  height: 3px;
+  border-block: 1px solid #ecd099a6;
+}
+.binding:before {
+  top: 9px;
+}
+.binding:after {
+  bottom: 9px;
+}
+.binding span {
+  writing-mode: vertical-rl;
+  font: 18px/1.03 var(--serif);
+  max-height: calc(100% - 37px);
+  text-shadow: 0 1px 1px #120a0a44;
+  text-wrap: balance;
+  overflow: hidden;
+}
+.cover {
+  width: 140px;
+  padding: 14px;
+  flex-direction: column;
+  text-align: center;
+  border-radius: 2px 5px 5px 2px;
+  box-shadow: 0 2px 4px #0003;
+  overflow: hidden;
+}
+.cover b {
+  font: 26px/1.04 var(--serif);
+  text-wrap: balance;
+}
+.cover em {
+  font: 11px var(--mono);
+  margin-top: 16px;
+  padding-top: 11px;
+  border-top: 1px solid #fff5;
+}
+.cover img,
+.cover:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cover:after {
+  content: "";
+  background: linear-gradient(
+    90deg,
+    #0003,
+    transparent 3%,
+    #0002 5%,
+    #fff1 7%,
+    transparent 14%
+  );
+  box-shadow: inset -1px 0 3px #0002;
+}
+.reader {
+  width: min(92vw, 630px);
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  padding: 0;
+  overflow: visible;
+  max-height: none;
+}
+.reader::backdrop {
+  background: #17141f77;
+  animation: dim 0.55s both;
+}
+.inside {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 36px;
+  position: relative;
+}
+.inside:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: 0 18px 70px #0004;
+  z-index: -1;
+}
+.inside:before,
+.details {
+  animation: dim 0.28s 0.33s both;
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.destination {
+  position: relative;
+  width: 183px;
+  height: 286px;
+  flex: none;
+}
+.destination .volume {
+  transform: none;
+  z-index: 5;
+}
+.destination .cover {
+  box-shadow: 0 13px 19px -6px #16131870;
+}
+.details {
+  flex: 1;
+  max-height: 65vh;
+  overflow: auto;
+}
+.details .status {
+  font: 12px var(--mono);
+  color: var(--lav-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.details h2 {
+  font: normal 38px/1.06 var(--serif);
+  margin: 12px 0 8px;
+}
+.details .author {
+  color: var(--ink-2);
+  margin: 0;
+}
+.details blockquote {
+  font: 500 23px/1.22 var(--hand);
+  margin: 22px 0;
+}
+.track {
+  height: 4px;
+  background: var(--line);
+  margin-top: 17px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--lav-mid);
+}
+.returning .inside:before,
+.returning .details,
+.returning::backdrop {
+  animation: dim 0.22s reverse both;
+}
+@media (max-width: 580px) {
+  .inside {
+    flex-direction: column;
+    gap: 19px;
+    padding: 24px;
+    text-align: center;
+  }
+  .destination {
+    height: min(30vh, 220px);
+    width: 145px;
+  }
+  .details {
+    flex: auto;
+    max-height: 48vh;
+  }
+  .details h2 {
+    font-size: 30px;
+  }
+  .details blockquote {
+    margin: 14px 0;
+    font-size: 21px;
+  }
+}
+@media (max-height: 450px) {
+  .inside {
+    flex-direction: row;
+    gap: 12px;
+    padding: 12px;
+  }
+  .destination {
+    height: 55vh;
+    width: 100px;
+  }
+  .details {
+    max-height: 78vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inside:before,
+  .details,
+  .reader::backdrop,
+  .returning .inside:before,
+  .returning .details {
+    animation: none;
+  }
+  .slot {
+    transition: none;
+  }
+}

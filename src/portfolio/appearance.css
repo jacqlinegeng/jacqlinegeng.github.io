@@ -1,0 +1,100 @@
+#petals {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 50;
+}
+.petal {
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: 11px;
+  background: linear-gradient(125deg, #d28693, #f0b6bc 65%, #ffdad9);
+  clip-path: polygon(
+    0 50%,
+    24% 16%,
+    59% 0,
+    88% 8%,
+    100% 28%,
+    83% 48%,
+    100% 52%,
+    87% 81%,
+    60% 100%,
+    29% 86%
+  );
+  opacity: 0.75;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% {
+    transform: translate(0, -5vh) rotate(35deg);
+  }
+  35% {
+    transform: translate(4vw, 33vh) rotate(-45deg) rotateX(40deg);
+  }
+  70% {
+    transform: translate(-3vw, 70vh) rotate(140deg);
+  }
+  100% {
+    transform: translate(1vw, 103vh) rotate(230deg) rotateX(45deg);
+  }
+}
+
+.settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 6px;
+}
+.settings button {
+  font: 12px var(--mono);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.settings svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.settings button:hover {
+  background: var(--lav-soft);
+  color: var(--lav-ink);
+}
+#falling[aria-pressed="true"] svg {
+  color: #b36b80;
+  fill: #e7a5b647;
+}
+.night #site-screen {
+  color-scheme: dark;
+  background: var(--paper);
+}
+.night .sidebar {
+  background: #151515;
+}
+.night .btn.primary {
+  background: #bfc5ef;
+  color: #161621;
+}
+.night .btn.primary:hover {
+  background: #d3d8ff;
+}
+.night #falling[aria-pressed="true"] svg {
+  color: #f0b7c5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .petal {
+    display: none;
+  }
+}

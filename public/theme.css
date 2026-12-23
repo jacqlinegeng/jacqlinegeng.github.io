@@ -1,0 +1,16 @@
+:root.night {
+  color-scheme: dark;
+  --paper: #101010;
+  --paper-2: #1a1a1a;
+  --card: #191919;
+  --ink: #f2f0eb;
+  --ink-2: #d0ccd7;
+  --ink-3: #ada9ba;
+  --lav-soft: #303033;
+  --lav-deep: #bec6ff;
+  --lav-ink: #d8deff;
+  --lav-mid: #989fdb;
+  --line: #ffffff26;
+  --line-2: #ffffff19;
+  --rule: #b1aace25;
+}

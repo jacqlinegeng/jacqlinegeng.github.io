@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="/theme.js"></script>
 <style>
-/* Layout: a short note, then a Power BI style report canvas (banner, slicers, page, page tabs), then how it was built.
-   Deliberately light only, like a Power BI report, with every color set explicitly. */
+/* Power BI report canvas, filters, page tabs and implementation notes. */
 :root {
   color-scheme: light;
   --page: #eceff3; --canvas: #ffffff; --ink: #1d2330; --muted: #5b6474; --line: #dde2e9; --soft: #f5f7fa;
@@ -26,6 +26,15 @@
   --f-ui: "Segoe UI", "Noto Sans", system-ui, -apple-system, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
+:root.night {
+  color-scheme: dark;
+  --page: #101010; --ink: #f1f0f7; --canvas: #191919; --muted: #c1c2ce; --soft: #252525; --line: #454552;
+  --brand: #475f93; --brand-soft: #353e58;
+  --note-bg: #403727; --note-line: #997d48; --note-ink: #ffe6af;
+  --g: #93e6a4; --g-bg: #284637; --a: #f6d89a; --a-bg: #513c23; --r: #ffb3ae; --r-bg: #552e36;
+}
+.back { justify-self: start; margin-bottom: 18px; color: #333; }
+.night .back, .night .reset { color: #c0c9ee; }
 * { box-sizing: border-box; }
 body { background: var(--page); color: var(--ink); font: 14px/1.5 var(--f-ui); }
 .wrap { max-width: 1240px; margin: 0 auto; padding-block: 24px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
@@ -121,6 +130,7 @@ td.cell .t { display: block; font-size: 0.7rem; }
 </head>
 <body>
 <div class="wrap">
+  <a class="back" href="/#projects">All projects</a>
   <header class="intro">
     <span class="eyebrow">Work sample · Recreated with simulated data</span>
     <h1>Non-Model Risk KRI Dashboard</h1>

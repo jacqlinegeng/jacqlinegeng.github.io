@@ -6,9 +6,9 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <title>Jacqline’s HCDI Portfolio</title>
 <meta name="description" content="Jacqline Geng’s coursework from Human Centered Design &amp; Innovation at Columbia. A shoe designed for a classmate, then Spotter, a subway track detection system.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/fonts/style.css">
 <style>
 /* Layout: matches jacqlinegeng.me. Warm notebook paper, one 68ch reading column in a 1120px frame, sketches break out wide, lavender as the only accent, ruled diary paper for reflections */
 :root {
@@ -49,6 +49,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 ::selection { background: var(--lav); color: var(--ink); }
+.night ::selection { color: #1c1b20; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
@@ -215,6 +216,7 @@ figure.shot figcaption { font-family: var(--hand); font-size: 1.3rem; line-heigh
 .legend .pip { position: static; transform: none; width: 22px; height: 22px; font-size: 0.7rem; box-shadow: none; }
 .result { font-family: var(--serif); font-size: 1.7rem; line-height: 1.2; color: var(--ink); }
 .result mark { background: linear-gradient(transparent 55%, var(--lav) 55%); color: var(--ink); padding: 0 2px; }
+.night .result mark { --lav: var(--lav-soft); }
 
 /* Storyboard */
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; }
@@ -275,8 +277,8 @@ footer a { color: var(--lav-ink); }
 
 <div class="topbar">
   <div class="wrap">
-    <a class="brand" href="https://jacqlinegeng.me/"><i>j</i><span>jacqline</span></a>
-    <a class="back" href="https://jacqlinegeng.me/#projects">All projects</a>
+    <a class="brand" href="/"><i>j</i><span>jacqline</span></a>
+    <a class="back" href="/#projects">All projects</a>
   </div>
 </div>
 
@@ -546,7 +548,7 @@ footer a { color: var(--lav-ink); }
 <footer>
   <div class="wrap">
     <p>Jacqline Geng · Columbia Business School and Columbia Engineering · MBA × MS in AI, Class of 2028</p>
-    <p><a href="https://jacqlinegeng.me/#projects">Back to jacqlinegeng.me</a></p>
+    <p><a href="/#projects">Back to portfolio</a></p>
   </div>
 </footer>
 </body>

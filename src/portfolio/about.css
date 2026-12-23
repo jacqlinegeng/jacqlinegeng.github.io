@@ -1,0 +1,218 @@
+#profile {
+  min-width: 0;
+  --canvas: #fffefa;
+  --chrome: #f1f0ed;
+  --active: #efedf4;
+  --guide: #dedde1;
+  --text: #393941;
+  --keyword: #56545c;
+  --fn: #74429c;
+  --pink: #9e365f;
+  --yellow: #895701;
+  --gold: #875642;
+  --blue: #236490;
+  --punct: #64616b;
+}
+.night #profile {
+  --canvas: #0b0b0b;
+  --chrome: #151515;
+  --active: #232323;
+  --guide: #393939;
+  --text: #d1d1d1;
+  --keyword: #b5b5b5;
+  --fn: #c99aed;
+  --pink: #ed9bbf;
+  --yellow: #e9ba52;
+  --gold: #d7ae80;
+  --blue: #81badd;
+  --punct: #969696;
+}
+.editor {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--canvas);
+  color: var(--text);
+}
+.edHead,
+.file,
+.locationTags,
+.locationTags span {
+  display: flex;
+  align-items: center;
+}
+.edHead {
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line);
+  font: 13px var(--mono);
+}
+.file {
+  padding: 13px 18px;
+  background: var(--canvas);
+  box-shadow: inset 0 2px var(--lav-mid);
+  margin-right: auto;
+}
+.edHead button {
+  background: none;
+  border: 0;
+  padding: 12px;
+  color: var(--ink-2);
+  cursor: pointer;
+  font: inherit;
+}
+.edHead button:hover,
+.edHead button:focus-visible {
+  color: var(--fn);
+  text-decoration: underline;
+}
+.snippet,
+.bioPreview {
+  font: 500 clamp(14px, 1.18vw, 17px)/1.65 var(--mono);
+  font-variant-ligatures: none;
+  padding: 20px 0;
+  overflow-wrap: anywhere;
+}
+.editor :is(.snippet, .bioPreview) * {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.codeLine {
+  position: relative;
+  padding: 0 1.35em;
+  white-space: pre-wrap;
+}
+.codeLine.current {
+  background: var(--active);
+}
+.indent1 {
+  padding-left: 3.35em;
+}
+.indent2 {
+  padding-left: 5.35em;
+}
+.indent1:before,
+.indent2:before,
+.indent2:after {
+  content: "";
+  position: absolute;
+  left: 1.35em;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--guide);
+}
+.indent2:after {
+  left: 3.35em;
+}
+.editor a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.editor a:hover {
+  color: var(--fn);
+}
+.keyword {
+  color: var(--keyword);
+}
+.fn {
+  color: var(--fn);
+}
+.op {
+  color: var(--punct);
+}
+.variable {
+  color: var(--pink);
+}
+.brace,
+.paren {
+  color: var(--yellow);
+}
+.bracket {
+  color: var(--gold);
+}
+.caret {
+  position: relative;
+}
+.caret:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 1.2em;
+  border-left: 2px solid var(--text);
+}
+.tail {
+  visibility: hidden;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bioPreview {
+  padding: 26px;
+}
+.bioPreview h2 {
+  margin: 0 0 1em;
+  color: var(--fn);
+}
+.bioPreview .gap {
+  height: 1em;
+}
+.bioPreview .emphasis {
+  color: var(--ink);
+}
+.locationTags {
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.locationTags span {
+  gap: 8px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  font: 13px var(--sans);
+  background: var(--card);
+}
+.locationTags small {
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: var(--ink-2);
+}
+@media (max-width: 600px) {
+  .edHead {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .file,
+  .edHead button {
+    padding: 12px 8px;
+  }
+  .codeLine {
+    padding-inline: 0.8em;
+  }
+  .indent1 {
+    padding-left: 1.9em;
+  }
+  .indent2 {
+    padding-left: 3em;
+  }
+  .indent1:before,
+  .indent2:before {
+    left: 0.8em;
+  }
+  .indent2:after {
+    left: 1.9em;
+  }
+  .bioPreview {
+    padding: 16px;
+  }
+  .locationTags span {
+    font-size: 12px;
+  }
+}
