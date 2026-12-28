@@ -45,11 +45,6 @@ export function loadContent() {
       desc: "A recreation of the Power BI risk dashboard I designed and launched at Deloitte for a top 10 North American bank. The original is client work, so this version runs on simulated data with generic names, but the pages, filters, and threshold logic are the same.",
       tech: ["Power BI", "DAX", "Data modeling", "Dashboard design"], link: "/kri-dashboard/index.html"
     },
-        {
-      id: "compose-trace", title: "Compose Trace", year: "2026", tag: "Research tooling",
-      desc: "A Chrome extension for studying how people write with AI suggestions on Reddit and X. Each participant is randomly assigned to autocomplete, alternative viewpoints, or no help, and every suggestion they see, accept, or edit is logged to Supabase for analysis.",
-      tech: ["Chrome MV3", "JavaScript", "Supabase", "Python"], link: "https://github.com/jacqlinegeng/compose-trace"
-    },
     {
       id: "hcdi", title: "Human Centered Design", year: "2026", tag: "Columbia · HCDI",
       desc: "Coursework from Human Centered Design & Innovation at Columbia. A shoe designed around one classmate, then Spotter, a sensor system that alerts the incoming train when someone falls onto the subway tracks.",
@@ -59,11 +54,6 @@ export function loadContent() {
       id: "genesis", title: "Genesis Labs", year: "2025", tag: "Founder",
       desc: "An AI workflow systems studio for financial institutions and fintech companies. We design and implement intelligent infrastructure across fintech, risk, and compliance.",
       tech: ["LLMs", "Agents", "Risk", "Compliance"], link: "https://genesislabs.vc", featured: true
-    },
-    {
-      id: "neurowealth", title: "NeuroWealth", year: "2025", tag: "Fintech x Neuroscience",
-      desc: "A fintech dashboard that tracks spending and investment behavior through neural activity. Reads EEG and fNIRS signals to surface the mental states behind financial decisions.",
-      tech: ["React", "Python", "TensorFlow", "fNIRS/EEG"], link: "https://github.com/jacqlinegeng/NeuroWealth"
     },
     {
       id: "vestibull", title: "Vestibull", year: "2024", tag: "Gamified learning",

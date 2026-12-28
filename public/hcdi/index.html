@@ -65,7 +65,7 @@ em { font-style: italic; }
   padding-right: max(24px, env(safe-area-inset-right, 0px));
 }
 
-.eyebrow, .label, figcaption.mono, .meta dt, .chart-axis, .scale-ends, .stage-tag {
+.eyebrow, .label, figcaption.mono, .chart-axis, .scale-ends, .stage-tag {
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.14em;
@@ -132,12 +132,6 @@ p { color: var(--ink-2); }
 .proj-head h2 { font-size: clamp(3.2rem, 9vw, 6.6rem); line-height: 0.92; letter-spacing: -0.03em; }
 .proj-head h2 em { color: var(--lav-deep); }
 .proj-lede { font-size: 1.22rem; line-height: 1.55; max-width: 52ch; color: var(--ink); }
-.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 32px; padding-top: 18px; border-top: 1px solid var(--line); }
-.meta div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.meta dd { font-size: 0.96rem; line-height: 1.5; color: var(--ink); }
-.fill-in { font-family: var(--mono); font-size: 0.85rem; background: var(--lav-soft); color: var(--lav-ink); padding: 2px 8px; border-radius: 999px; border: 1px dashed var(--lav-mid); }
-.pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.pills span { font-family: var(--mono); font-size: 0.74rem; color: var(--ink-2); background: var(--paper-2); padding: 3px 10px; border-radius: 6px; }
 
 figure.shot img { border-radius: 8px; background: var(--card); box-shadow: var(--shadow); }
 figure.shot figcaption { font-family: var(--hand); font-size: 1.3rem; line-height: 1.2; color: var(--lav-ink); margin-top: 12px; }
@@ -289,7 +283,7 @@ footer a { color: var(--lav-ink); }
     <p class="hand">two projects, in the order I made them</p>
     <p class="lede">I’m Jacqline Geng, an MBA × MS in AI student at Columbia. This page collects my work from HCDI, with the interviews, sketches, prototypes and tests behind each project.</p>
     <nav class="index" aria-label="Projects">
-      <a href="#shoe"><span class="num">01</span><span><strong>A Shoe for David</strong><span class="dsc">Interview a classmate, design for him, then redesign with his feedback.</span></span><span class="tg">Individual</span></a>
+      <a href="#shoe"><span class="num">01</span><span><strong>A Shoe for a Classmate</strong><span class="dsc">Interview a classmate, design for him, then redesign with his feedback.</span></span><span class="tg">Individual</span></a>
       <a href="#spotter"><span class="num">02</span><span><strong>Spotter</strong><span class="dsc">A track detection system that alerts the incoming train when someone falls in.</span></span><span class="tg">Team of four</span></a>
     </nav>
   </div>
@@ -300,13 +294,8 @@ footer a { color: var(--lav-ink); }
   <div class="wrap">
     <header class="proj-head">
       <p class="eyebrow">Project 01 · Individual · Two design rounds</p>
-      <h2 id="shoe-h">A Shoe for <em>David</em></h2>
+      <h2 id="shoe-h">A Shoe for <em>a Classmate</em></h2>
       <p class="proj-lede">Interview a classmate, design a shoe that fits his life, then redesign it with his feedback.</p>
-      <dl class="meta">
-        <div><dt>Partner</dt><dd>David, an MBA × MS classmate</dd></div>
-        <div><dt>Brief</dt><dd>US 11.5 wide, under $200 on cost per wear</dd></div>
-        <div><dt>Methods</dt><dd class="pills"><span>Empathy interview</span><span>Needs, wants, aspirations</span><span>Annotated sketching</span><span>AI concept</span><span>Co-creation</span></dd></div>
-      </dl>
     </header>
 
     <ol class="stages">
@@ -315,9 +304,9 @@ footer a { color: var(--lav-ink); }
         <div class="stage-body">
           <div class="quote-wrap">
             <p class="quote-big">“I just want a shoe that does everything. I don’t wanna think about it.”</p>
-            <p class="hand">David, in our first interview</p>
+            <p class="hand">My classmate, in our first interview</p>
           </div>
-          <p>David grew up in LA and moved to New York a month before we met. He owns six pairs of shoes but wears one pair of running shoes about 80% of the time, four years in and now worn through.</p>
+          <p>My classmate grew up in LA and moved to New York a month before we met. He owns six pairs of shoes but wears one pair of running shoes about 80% of the time, four years in and now worn through.</p>
           <div class="trio">
             <div class="card"><p class="eyebrow">Needs</p><ul class="ticks"><li>All day comfort, from LA driver to NYC walker</li><li>Room for wide feet</li><li>Rain and snow ready, under $200 on cost per wear</li></ul></div>
             <div class="card"><p class="eyebrow">Wants</p><ul class="ticks"><li>An Oxford look, like the pair he has kept 7 years</li><li>Neutrals, low top, medium sole</li><li>Function first, but never ugly</li></ul></div>
@@ -343,8 +332,8 @@ footer a { color: var(--lav-ink); }
       <li class="stage">
         <p class="stage-tag"><b>iii.</b>Feedback</p>
         <div class="stage-body">
-          <h3>David picked the AI concept over mine</h3>
-          <p>For round two I generated an alternative with AI, Monolith, a seamless black derby on a sneaker sole, and asked David to compare it with my sketch.</p>
+          <h3>My classmate picked the AI concept over mine</h3>
+          <p>For round two I generated an alternative with AI, Monolith, a seamless black derby on a sneaker sole, and asked him to compare it with my sketch.</p>
           <figure class="shot"><img src="img/shoe-monolith.jpg" width="1400" height="788" alt="Concept card for Monolith, a black one piece leather derby on a pale wraparound rubber sole, with specs for upper, sole, fit, colorway and a $175 target price"><figcaption>Monolith, the AI comparison concept</figcaption></figure>
           <div class="duo">
             <div class="card"><p class="eyebrow">Why he chose it</p><ul class="ticks"><li>My sporty pod sole fought the formal Oxford upper</li><li>Monolith looked more cohesive and polished</li></ul></div>
@@ -358,7 +347,7 @@ footer a { color: var(--lav-ink); }
         <div class="stage-body">
           <h3>Hudson, sketched together</h3>
           <p>We kept the Oxford he loves and the comfort he needs, and made the whole shoe read as one object. Rich dark brown leather, a taller cap toe, and a slim white cupsole with no tubes. Navy lining and gold eyelets only show up close.</p>
-          <figure class="shot"><img src="img/shoe-hudson.jpg" width="1400" height="467" alt="Annotated sketch of the Hudson, a dark brown leather Oxford with a taller cap toe, navy lining, gold eyelets and a slim white cupsole"><figcaption>Hudson, co-created with David</figcaption></figure>
+          <figure class="shot"><img src="img/shoe-hudson.jpg" width="1400" height="467" alt="Annotated sketch of the Hudson, a dark brown leather Oxford with a taller cap toe, navy lining, gold eyelets and a slim white cupsole"><figcaption>Hudson, co-created with my classmate</figcaption></figure>
           <div class="duo">
             <div class="card"><p class="eyebrow">Functional value</p><ul class="ticks"><li>One shoe for campus, the subway and networking</li><li>Waterproof, comfortable for long walks, easy to clean</li><li>Built to last for years</li></ul></div>
             <div class="card"><p class="eyebrow">Emotional value</p><ul class="ticks"><li>Polished and respectable on the path to an offer</li><li>Stands out for quality, not eccentricity</li><li>Quiet luxury he is proud to wear</li></ul></div>
@@ -371,8 +360,8 @@ footer a { color: var(--lav-ink); }
       <p class="stage-tag"><b>p.s.</b>What I learned</p>
       <div class="diary">
         <ol>
-          <li><b>Needs aren’t the whole story.</b> My first design covered comfort, weather and versatility, but David cared just as much about the shoe reading as one coherent object.</li>
-          <li><b>A contrasting concept helps people say what they want.</b> Comparing my sketch with an AI concept gave David the words for quiet luxury, and Hudson came out of that conversation.</li>
+          <li><b>Needs aren’t the whole story.</b> My first design covered comfort, weather and versatility, but my classmate cared just as much about the shoe reading as one coherent object.</li>
+          <li><b>A contrasting concept helps people say what they want.</b> Comparing my sketch with an AI concept helped my classmate find the words for quiet luxury, and Hudson came out of that conversation.</li>
         </ol>
       </div>
     </div>
@@ -386,11 +375,6 @@ footer a { color: var(--lav-ink); }
       <p class="eyebrow">Project 02 · Team of four · NYC subway safety</p>
       <h2 id="spotter-h">Spotter</h2>
       <p class="proj-lede">A sensor pod under the platform edge that detects a person on the tracks and alerts the incoming train in seconds.</p>
-      <dl class="meta">
-        <div><dt>Team</dt><dd>Akhil, David, Jacqline, Aidan</dd></div>
-        <div><dt>My role</dt><dd><span class="fill-in">[Add your role]</span></dd></div>
-        <div><dt>Methods</dt><dd class="pills"><span>Rider interviews</span><span>Desk research</span><span>DFV scoring</span><span>Competitive scan</span><span>Rating scale test</span><span>Storyboard</span><span>Pitch</span></dd></div>
-      </dl>
     </header>
 
     <figure class="shot lead-fig">
