@@ -343,7 +343,7 @@ function renderProjects(c) {
       <p class="page-sub">A working notebook of products, experiments, and the studio I founded. Click any entry to visit it.</p>
       <div class="proj-list">
         ${P.map(p => `
-          <div class="proj-row" data-link="${p.link}">
+          <a class="proj-row" href="${p.link}" target="_blank" rel="noopener">
             <div>
               <h3 class="ttl">${p.title}${p.featured ? '<span class="badge">FOUNDER</span>' : ''}</h3>
               <div class="dsc">${p.desc}</div>
@@ -354,12 +354,9 @@ function renderProjects(c) {
               <div class="tg">${p.tag}</div>
               <div class="go">visit &rarr;</div>
             </div>
-          </div>`).join('')}
+          </a>`).join('')}
       </div>
     </div>`;
-  c.querySelectorAll('[data-link]').forEach(r => r.addEventListener('click', () => {
-    const u = r.dataset.link; if (u && u !== 'null') window.open(u, '_blank');
-  }));
 }
 
 /* ---------- WRITING ---------- */

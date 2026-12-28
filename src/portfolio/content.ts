@@ -36,6 +36,11 @@ export function loadContent() {
 
   window.PROJECTS = [
     {
+      id: "cyberdeck", title: "My Little Cyberdeck", year: "2026", tag: "Interactive exploration",
+      desc: "A tiny lavender computer you can play with. Type a command, draw a pixel masterpiece, or settle into a focus session with a little background music.",
+      tech: ["React", "TypeScript", "CSS", "Audio"], link: "/cyberdeck/"
+    },
+    {
       id: "kri-dashboard", title: "KRI Dashboard", year: "2026", tag: "Deloitte · recreation",
       desc: "A recreation of the Power BI risk dashboard I designed and launched at Deloitte for a top 10 North American bank. The original is client work, so this version runs on simulated data with generic names, but the pages, filters, and threshold logic are the same.",
       tech: ["Power BI", "DAX", "Data modeling", "Dashboard design"], link: "/kri-dashboard/index.html"

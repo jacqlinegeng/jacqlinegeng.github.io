@@ -12,6 +12,12 @@ export default defineConfig({
     },
   },
   build: {
+    rollupOptions: {
+      input: {
+        portfolio: path.resolve(__dirname, 'index.html'),
+        cyberdeck: path.resolve(__dirname, 'cyberdeck/index.html'),
+      },
+    },
     outDir: 'dist',
     assetsDir: 'assets',
   },
