@@ -5,6 +5,7 @@
    ============================================================ */
 import { loadContent } from "./content";
 import { renderProfile } from "./about";
+import { renderWriting } from "./writing";
 import { renderProjects } from "./projects";
 import { renderReading } from "./reading";
 import { initAppearance } from "./appearance";
@@ -61,6 +62,8 @@ const ICON = {
 };
 
 const ROUTES = ['about', 'projects', 'writing', 'reading', 'contact'];
+const routeName = path => path.startsWith('writing/') ? 'writing' : path;
+let writing;
 const PROMPT = '<span class="t-prompt">jacqline@portfolio <span class="at">~</span> %</span>';
 let typeToken = 0;
 
@@ -71,13 +74,8 @@ function init() {
   initAppearance();
   buildSidebar();
   const hash = location.hash.replace('#', '');
-  if (ROUTES.includes(hash)) {
-    // Land directly on the requested page.
-    $('#terminal-screen').classList.remove('active');
-    $('#site-screen').classList.add('active');
-    $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.go === hash));
-    renderPage(hash);
-    finishTerminal();
+  if (ROUTES.includes(routeName(hash))) {
+    go(hash);
   } else {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) finishTerminal();
     else bootTerminal();
@@ -236,10 +234,13 @@ function wireTerminal() {
    ============================================================ */
 function buildSidebar() {
   $('#side-nav').innerHTML = ROUTES.map(r =>
-    `<div class="nav-item" data-go="${r}"><span class="ico">${ICON[r]}</span>${r}</div>`
+    `<a href="#${r}" class="nav-item" data-go="${r}"><span class="ico">${ICON[r]}</span>${r}</a>`
   ).join('');
   $('#side-nav').addEventListener('click', (e) => {
-    const it = e.target.closest('[data-go]'); if (it) go(it.dataset.go);
+    const it = e.target.closest('[data-go]');
+    if (!it || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    go(it.dataset.go);
   });
   $('#brand').addEventListener('click', home);
   $('#back-term').addEventListener('click', home);
@@ -253,7 +254,8 @@ function buildSidebar() {
   wireTerminal();
 }
 
-function go(route) {
+function go(path) {
+  const route = routeName(path);
   if (!ROUTES.includes(route)) return;
 
   document.querySelector('.modal-bg')?.remove();
@@ -262,19 +264,24 @@ function go(route) {
   $('#site-screen').classList.add('active');
   finishTerminal();
   $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.go === route));
-  if (location.hash !== '#' + route) history.replaceState(null, '', '#' + route);
-  renderPage(route);
+  if (location.hash !== '#' + path) history.pushState(null, '', '#' + path);
   $('.content').scrollTop = 0;
+  if (route === 'writing' && writing) return writing.sync();
+  writing?.destroy();
+  writing = undefined;
+  renderPage(route);
 }
 
 function home() {
+  writing?.destroy();
+  writing = undefined;
   // Stop any active embedded site, including cyberdeck audio, when leaving Projects.
   $('#page-content .pc-site')?.remove();
   document.querySelector('.modal-bg')?.remove();
   document.querySelector('dialog.reader')?.close();
   $('#site-screen').classList.remove('active');
   $('#terminal-screen').classList.add('active');
-  history.replaceState(null, '', location.pathname);
+  if (location.hash) history.pushState(null, '', location.pathname + location.search);
   finishTerminal();
   const input = $('.term-input[contenteditable="true"]');
   if (input) setTimeout(() => focusEnd(input), 60);
@@ -282,7 +289,7 @@ function home() {
 
 function syncHash() {
   const r = location.hash.replace('#', '');
-  if (ROUTES.includes(r)) go(r);
+  if (ROUTES.includes(routeName(r))) go(r);
   else home();
 }
 
@@ -293,7 +300,7 @@ function renderPage(route) {
   const c = $('#page-content');
   if (route === 'about')    return renderAbout(c);
   if (route === 'projects') return renderProjects(c, window.PROJECTS);
-  if (route === 'writing')  return renderWriting(c);
+  if (route === 'writing')  writing = renderWriting(c, window.NOTES, window.LINKS);
   if (route === 'reading')  return renderReading(c, window.BOOKS);
   if (route === 'contact')  return renderContact(c);
 }
@@ -343,50 +350,6 @@ function playPhotobooth() {
       if (!document.body.contains(clip)) return;
       requestAnimationFrame(() => requestAnimationFrame(() => clip.classList.add('open')));
     });
-}
-
-/* ---------- WRITING ---------- */
-function renderWriting(c) {
-  const N = window.NOTES;
-  const L = window.LINKS;
-  const listView = () => {
-    c.innerHTML = `
-      <div class="page">
-        <div class="page-eyebrow">field notes</div>
-        <h1 class="page-title">Writing</h1>
-        <p class="page-sub">Essays and journal entries on building, attention, and first principles. Longer pieces live on <a href="${L.substack}" target="_blank" style="color:var(--lav-deep);border-bottom:1px solid var(--lav-mid);">Substack</a>.</p>
-        <div class="note-list">
-          ${N.map(n => `
-            <div class="note-row" data-note="${n.id}">
-              <div><span class="nd">${n.date}</span><span class="nk">${n.kind}</span></div>
-              <div>
-                <h3 class="nt">${n.title}</h3>
-                <div class="np">${n.preview}</div>
-              </div>
-            </div>`).join('')}
-        </div>
-      </div>`;
-    c.querySelectorAll('[data-note]').forEach(r => r.addEventListener('click', () => detailView(r.dataset.note)));
-  };
-  const detailView = (id) => {
-    const n = N.find(x => x.id === id);
-    const today = n.date;
-    c.innerHTML = `
-      <div class="page">
-        <div class="note-back" id="note-back">&larr;&nbsp; back to all notes</div>
-        <div class="diary note-full">
-          <div class="diary-date">${today}</div>
-          <h2 class="diary-greeting">${n.title}</h2>
-          <div class="diary-body">
-            ${n.body.map(b => typeof b === 'string' ? `<p>${b}</p>` : `<blockquote>${b.quote}</blockquote>`).join('')}
-          </div>
-          <div class="note-foot">filed under ${n.kind} &middot; read more at <a href="${L.substack}" target="_blank">incosmicdust.substack.com</a></div>
-        </div>
-      </div>`;
-    $('#note-back').addEventListener('click', listView);
-    $('.content').scrollTop = 0;
-  };
-  listView();
 }
 
 /* ---------- CONTACT (folder gallery) ---------- */

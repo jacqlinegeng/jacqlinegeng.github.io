@@ -1,0 +1,450 @@
+.page.writing-page {
+  --buttercream: #F3E8D2;
+  --stock: #FFFBF1;
+  --blush: #E8BFC4;
+  --lavender: #C0C9EE;
+  --sage: #CFDCC8;
+  --champagne: #CDB58A;
+  --print: #3A343C;
+  --faint: #625968;
+  --cast: #462e30;
+  --shade: #bca68c;
+  --shell: #e5d4b8;
+  --edge: #887463;
+  --gloss: #fffff8;
+  --glint: #fff9d9;
+  --brass: #ad865a;
+  --bronze: #5e4431;
+  --violet: #65628d;
+  --cap: #fff6e5;
+  --link: #4c508b;
+  --focus: #5254ac;
+  --tray: #bba98f;
+  --tab-ink: #3a343c;
+  --on: #555490;
+  --off: #665f62;
+  --toggle: #fffbf1;
+  --shadow: color-mix(in srgb, var(--cast) 24%, var(--clear));
+  --hairline: color-mix(in srgb, var(--edge) 48%, var(--clear));
+  --relief: color-mix(in srgb, var(--gloss) 64%, var(--clear));
+  --clear: transparent;
+  --type: "Courier Prime", var(--mono);
+  max-width: 1260px;
+  padding-top: clamp(24px, 4vh, 50px);
+  padding-bottom: 58px;
+  animation: none;
+}
+.night .writing-page {
+  --buttercream: #887687;
+  --stock: #342b30;
+  --blush: #d69da9;
+  --lavender: #b5b9ed;
+  --sage: #b4cba8;
+  --champagne: #c5a483;
+  --print: #fff1d7;
+  --faint: #e3d5d2;
+  --cast: #040208;
+  --shade: #493949;
+  --shell: #635466;
+  --edge: #2a1c2f;
+  --gloss: #c3bada;
+  --glint: #ffe7c8;
+  --brass: #936c61;
+  --bronze: #443035;
+  --violet: #413e68;
+  --cap: #ebd7c8;
+  --link: #d3d5ff;
+  --focus: #d3ccff;
+  --tray: #241b25;
+  --tab-ink: #2a202c;
+  --on: #bebcf0;
+  --off: #ccc1c5;
+  --toggle: #38293e;
+}
+.writing-page .page-eyebrow { margin-bottom: 7px; color: var(--link); }
+.writing-page .page-title { font-size: clamp(43px,4.6vw,62px); }
+.writing-page .page-sub { margin: 12px 0 0; }
+.writing-page .page-sub a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.writing-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 60fr) minmax(320px, 39fr);
+  gap: 4%;
+  margin: 18px auto 0;
+  max-width: 1090px;
+  align-items: center;
+}
+.tw-machine {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 800 / 790;
+  container-type: inline-size;
+  color: var(--print);
+  font-family: var(--type);
+}
+/* The renders include a 10% margin around the machine for cast shadows. */
+.tw-layer { position: absolute; inset: -10%; pointer-events: none; background: center / 100% 100% no-repeat; opacity: var(--hardware, 1); }
+.tw-carriage { background-image: url("./typewriter-carriage.webp"); }
+.tw-body { background-image: url("./typewriter-body.webp"); }
+.night .tw-carriage { background-image: url("./typewriter-carriage-night.webp"); }
+.night .tw-body { background-image: url("./typewriter-body-night.webp"); }
+.tw-feed { position: absolute; inset: -3% 0 auto; height: 41.6%; clip-path: inset(-100% 0 0); }
+.tw-sheet {
+  position: absolute;
+  width: 60%;
+  left: 20%;
+  bottom: 0;
+  height: 35cqw;
+  background:
+    linear-gradient(var(--clear) 74%, color-mix(in srgb, var(--shade) 58%, var(--clear)) 97%),
+    linear-gradient(107deg, var(--clear) 33%, color-mix(in srgb,var(--shade) 13%,var(--clear))), var(--stock);
+  border-radius: 2% 1% 0 0 / 1% .5% 0 0;
+  box-shadow: inset 0 1px var(--gloss), 0 0 0 1px color-mix(in srgb, var(--shade) 48%, var(--clear)), 0 1cqw 2cqw color-mix(in srgb,var(--cast) 13%,var(--clear));
+  text-align: center;
+  padding: 0;
+  font: 3.9cqw/1.3 var(--type);
+}
+.tw-sheet span::after { content: ""; display: inline-block; height: 1em; vertical-align: -.15em; border-left: .34cqw solid currentColor; }
+
+/* Category tabs share the same paper stock. */
+.writing-page [data-kind="essay"] { --tab: var(--lavender); }
+.writing-page [data-kind="journal"] { --tab: var(--blush); }
+.writing-page [data-kind="build log"] { --tab: var(--sage); }
+.writing-page button {
+  color: inherit;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.writing-page button:disabled { cursor: default; }
+.writing-page :is(button,a):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.writing-page [hidden] { display: none !important; }
+.writing-paper { background-color: var(--stock); }
+.writing-page .tw-sheet {
+  border: none;
+  color: var(--print);
+  padding-inline: 4cqw;
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 4cqw;
+}
+.writing-page .tw-sheet:enabled {
+  --pitch: 3.1cqw;
+  padding: var(--pitch) 4.9cqw 0;
+  justify-content: flex-start;
+  font-size: 2.55cqw;
+  line-height: var(--pitch);
+  text-align: left;
+  background-color: var(--stock);
+}
+.tw-sheet strong { display: block; font-size: 2.9cqw; margin-bottom: var(--pitch); }
+.tw-sheet:enabled::before,.writing-paper::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  right: 8%;
+  width: 14%;
+  height: 10px;
+  background: var(--tab);
+  border-radius: 4px 4px 0 0;
+}
+.tw-sheet:enabled::before { height: 1.4cqw; top: -1.4cqw; }
+.tw-sheet:enabled span:empty::after { display: none; }
+.tw-sheet:enabled strong:has(+ span:empty)::after {
+  content: "";
+  border-right: .34cqw solid currentColor;
+}
+.tw-sheet span::after { animation: tw-caret 1.2s step-end infinite; }
+@keyframes tw-caret { 50% { opacity: 0; } }
+.tw-machine { scroll-margin-top: 38px; }
+@media (min-width: 961px), (min-width: 760px) and (max-width: 860px) {
+  .tw-machine { max-width: max(320px, 96svh - 185px); justify-self: center; }
+}
+/* Pressing a key uncovers the matching patch of the "keys down" render. */
+.tw-keys { pointer-events: none; opacity: var(--hardware, 1); }
+.tw-keys [data-key] {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%);
+  height: calc(var(--h) * 1%);
+  background: url("./typewriter-pressed.webp") no-repeat;
+  background-size: calc(12000% / var(--w)) calc(12000% / var(--h));
+  background-position: calc((var(--x) + 10) / (120 - var(--w)) * 100%) calc((var(--y) + 10) / (120 - var(--h)) * 100%);
+  opacity: 0;
+  transition: opacity 0s 60ms;
+}
+.night .tw-keys [data-key] { background-image: url("./typewriter-pressed-night.webp"); }
+.tw-keys .pressed { opacity: 1; transition: none; }
+.writing-page .tw-skip {
+  position: absolute;
+  top: 5%;
+  right: 0;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  padding: 8px 10px;
+  font: 13px var(--mono);
+  background: var(--lavender);
+  color: var(--tab-ink);
+  box-shadow: 0 2px 0 var(--violet);
+}
+.tw-skip:hover { text-decoration: underline; }
+.writing-page[data-type="modern"] .tw-sheet { font-family: var(--sans); }
+.writing-page[data-type="modern"] .tw-sheet:enabled { font-size: 2.3cqw; }
+.writing-page[data-type="modern"] .tw-sheet strong { font-size: 2.7cqw; font-weight: 600; }
+@container (max-width: 430px) {
+  .writing-page .tw-sheet:enabled { --pitch: 3.55cqw; font-size: 3cqw; }
+  .writing-page[data-type="modern"] .tw-sheet:enabled { font-size: 2.8cqw; }
+  .tw-sheet strong { font-size: 3.1cqw; margin-bottom: 0; }
+}
+
+/* Font and motion controls */
+.writing-index, .writing-reader { color: var(--print); }
+.writing-options, .writing-tools, .writing-neighbors {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 12px var(--mono);
+}
+.writing-options { margin: 0 1px 14px; }
+.writing-font {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--paper-2);
+  box-shadow: inset 0 1px 3px var(--shadow);
+  border-radius: 8px;
+}
+.writing-font button { background: none; padding: 6px 11px; border-radius: 5px; font-size: inherit; }
+.writing-font button[aria-pressed="true"] {
+  background: var(--stock);
+  box-shadow: 0 1px 3px var(--shadow);
+  color: var(--link);
+  font-weight: 600;
+}
+.writing-font button:hover, .writing-motion:hover { color: var(--link); }
+.writing-motion {
+  padding: 7px 0;
+  background: none;
+  font-size: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: .5ch;
+}
+.writing-motion::after {
+  content: "";
+  width: 30px;
+  height: 17px;
+  margin-left: 5px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 9px 50%, var(--toggle) 5px,var(--clear) 6px), var(--off);
+}
+.writing-motion[aria-checked="true"]::after {
+  background: radial-gradient(circle at 21px 50%, var(--toggle) 5px,var(--clear) 6px), var(--on);
+}
+
+/* Inset file drawer with a typewritten labels and brass label holder */
+.writing-desk { container-type: inline-size; }
+.writing-index { min-width: 0; }
+.writing-drawer {
+  padding: 14px 13px 0;
+  background: linear-gradient(133deg, var(--buttercream), var(--shell));
+  border: 1px solid var(--shade);
+  border-radius: 15px;
+  box-shadow: inset 2px 3px 3px var(--relief), inset -2px -3px 5px var(--shadow),
+    0 4px var(--shade), 0 6px var(--edge), 0 13px 13px -5px var(--shadow), 0 21px 32px -12px var(--shadow);
+}
+.writing-filters { display: flex; align-items: end; gap: 4px; padding: 0 2px; font-family: var(--mono); }
+.writing-filters button {
+  flex: auto;
+  background: var(--tab, var(--cap));
+  color: var(--tab-ink);
+  font-size: clamp(11px,1.1cqw,12px);
+  padding: 8px 3px;
+  white-space: nowrap;
+  border-radius: 7px 7px 0 0;
+  box-shadow: inset 0 2px 1px var(--relief), 0 0 0 1px var(--hairline);
+}
+.writing-filters button[aria-pressed="true"] {
+  padding-top: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.writing-filters button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.writing-cards {
+  padding: 13px 9px 5px;
+  background: var(--tray);
+  border-radius: 4px;
+  box-shadow: inset 0 3px 7px var(--shadow),inset 0 0 0 1px var(--hairline),0 1px 1px var(--relief);
+}
+.writing-cards .writing-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: clamp(43px, 6.4svh, 62px);
+  text-align: left;
+  padding: 6px 10px 6px 0;
+  margin-bottom: 9px;
+  border-radius: 4px;
+  background: var(--stock);
+  color: var(--print);
+  box-shadow: 0 1px var(--hairline),0 3px 0 -1px var(--stock),0 4px 1px -1px var(--shadow),0 5px 6px var(--shadow);
+  transition: transform .18s var(--ease),box-shadow .18s;
+}
+.writing-card:is(:hover,:focus-visible,[aria-current]) {
+  transform: translateY(-3px);
+  box-shadow: 0 2px 2px var(--shadow),0 8px 9px var(--shadow);
+}
+.writing-card[aria-current] { outline: 2px solid var(--link); }
+.writing-tab {
+  flex: none;
+  width: 12px;
+  height: 24px;
+  border-radius: 0 3px 3px 0;
+  background: var(--tab);
+}
+.writing-card strong {
+  font: 400 clamp(15px,1.65cqw,18px)/1.12 var(--type);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.writing-card strong, [data-type="retro"] :is(.tw-sheet,.writing-paper) {
+  text-shadow: .3px .15px .55px currentColor, -.35px .2px .8px var(--shadow);
+}
+.page.writing-page:has(.writing-reader[hidden]) { padding-bottom: 20px; }
+.writing-handle {
+  display: flex; align-items: center; justify-content: center;
+  padding: 9px 5px; font: 12px var(--mono);
+}
+.writing-handle span {
+  padding: 4px 24px;
+  color: var(--print);
+  border: 4px solid var(--clear);
+  background: linear-gradient(var(--stock), var(--stock)) padding-box,
+    linear-gradient(165deg,var(--brass),var(--glint),var(--champagne),var(--brass)) border-box;
+  border-radius: 4px;
+  box-shadow: 0 1px 0 1px var(--bronze),0 3px 5px var(--shadow),inset 0 2px 3px var(--shadow);
+}
+/* Keep every line box on the same grid, including multi-line quotations.
+   The optical offsets account for the fonts' different ascenders. */
+/* Keep petals behind the desk and out of the reader. A fixed screen would
+   create a stacking context above or below the entire petal layer. */
+#site-screen:has(.writing-page) { position: absolute; }
+#site-screen:has(.writing-reader:not([hidden])) { background: var(--paper); }
+#site-screen:has(.writing-page) :is(.sidebar,.content) { z-index: 2; }
+body:has(.writing-page) #petals { z-index: 1; }
+body:has(.writing-reader:not([hidden]),.writing-page.still) #petals { display: none; }
+#site-screen:has(.writing-page) .sidebar { --ink-3: var(--ink-2); }
+#site-screen:has(.writing-page) :is(.nav-item,.back-term) { transition: none; }
+.writing-page:has(.writing-reader:not([hidden])) { padding-top: 0; }
+.writing-reader {
+  --pitch: 34px;
+  --inset: clamp(48px,6vw,78px);
+  max-width: calc(64ch + 2 * var(--inset));
+  margin: auto;
+  font: 18px/var(--pitch) var(--type);
+  overflow-anchor: none;
+}
+.writing-tools {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 22px 0;
+  margin-bottom: 12px;
+  background: var(--paper);
+}
+.writing-neighbors { padding: 18px 0; }
+.writing-reader nav a { color: var(--link); padding: 10px 0; }
+.writing-reader nav a:hover { text-decoration: underline; }
+.writing-paper {
+  position: relative;
+  padding: var(--pitch) var(--inset) calc(2 * var(--pitch));
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px var(--stock), 0 3px var(--hairline), 0 15px 30px -16px var(--shadow);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.writing-paper::before { right: auto; left: 7%; }
+.writing-paper > * { position: relative; margin: 0; }
+.writing-date { font-size: 15px; color: var(--faint); top: 1px; }
+.writing-paper h1 {
+  font: bold 28px/var(--pitch) var(--type);
+  top: -2px;
+  outline: none;
+}
+.writing-paper :is(p,blockquote,footer) { margin-top: var(--pitch); }
+.writing-paper blockquote {
+  font-style: italic;
+  border-left: 3px solid var(--tab);
+  padding-left: 18px;
+}
+.writing-paper footer {
+  font-size: 14px;
+  color: var(--faint);
+  top: 1px;
+}
+.writing-paper a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.writing-page[data-type="modern"] .writing-reader { font-family: var(--sans); font-size: 16px; max-width: calc(54ch + 2 * var(--inset)); }
+.writing-page[data-type="modern"] .writing-paper h1 { top: -3px; font: 600 25px/var(--pitch) var(--sans); letter-spacing: -.015em; }
+.writing-page[data-type="modern"] .writing-paper blockquote { top: -1px; font: italic 22px/var(--pitch) var(--serif); }
+.writing-page[data-type="modern"] :is(.writing-date,.writing-paper footer) { top: 2px; font: 12px/var(--pitch) var(--mono); }
+
+@media (max-width: 1100px) {
+  .page.writing-page { padding-inline: 24px; }
+  .writing-desk { gap: 2%; }
+
+  .writing-options { font-size: 11px; }
+}
+@media (max-width: 759px), (min-width: 861px) and (max-width: 960px) {
+  .page.writing-page { padding-inline: 16px; }
+  .page.writing-page:has(.writing-reader[hidden]) { padding: 10px 12px 14px; }
+  .writing-page .page-eyebrow { font-size: 9px; margin-bottom: 3px; }
+  .writing-page .page-title { font-size: 32px; margin-bottom: 0; }
+  .writing-page .page-sub { font-size: 12px; line-height: 1.3; margin-top: 5px; }
+  .writing-options { margin-bottom: 6px; }
+  .writing-drawer { padding-top: 6px; }
+  .writing-cards { padding: 7px 6px 1px; }
+  .writing-cards .writing-card { min-height: 33px; padding-block: 4px; margin-bottom: 6px; gap: 7px; }
+  .writing-card strong { font-size: 14px; }
+  .writing-tab { height: 18px; width: 8px; }
+  .writing-filters button, .writing-filters button[aria-pressed="true"] { padding-block: 6px; }
+  .writing-handle { padding: 4px; font-size: 10px; }
+  .writing-handle span { padding-block: 1px; }
+  .writing-desk { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 5px; }
+  .tw-machine { max-width: clamp(165px, 100svh - 570px, 380px); margin-inline: auto; }
+  .writing-page .tw-skip { right: -5px; padding-inline: 6px; }
+  .writing-index { width: 100%; max-width: 510px; margin: 0 auto; }
+  .writing-drawer { padding-inline: 10px; }
+  .writing-reader { --inset: 40px; --pitch: 32px; font-size: 17px; }
+  .writing-date,.writing-paper footer { top: 0; }
+  .writing-paper { padding-right: 18px; }
+  .writing-paper h1 { font-size: 24px; }
+  .writing-tools { font-size: 11px; padding: 14px 0; }
+  .writing-font button { padding-inline: 8px; }
+  .writing-page:has(.writing-reader:not([hidden])) { padding-inline: 9px; }
+}
+.writing-page.still *, .writing-page.still *::after { animation: none; transition: none; }
+.writing-page.still .writing-card { transform: none; }
+body:has(.writing-page.still) .screen { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .writing-page *, .writing-page *::after { animation: none; transition: none; }
+}
+
+@media (max-height: 720px) and (max-width: 759px) {
+  .writing-handle { display: none; }
+  .writing-drawer { padding-bottom: 6px; }
+  .writing-cards .writing-card { min-height: 28px; margin-bottom: 5px; }
+  .writing-options { margin-bottom: 3px; }
+  .tw-machine { max-width: clamp(134px, 100svh - 510px, 205px); }
+}
+@media (max-height: 800px) and (min-width: 760px) {
+  .page.writing-page:has(.writing-reader[hidden]) { padding-block: 14px; }
+  .writing-page .page-title { font-size: 42px; }
+  .writing-page .page-sub { margin-top: 6px; font-size: 13px; }
+  .writing-desk { margin-top: 10px; }
+  .writing-cards .writing-card { min-height: 40px; margin-bottom: 7px; padding-block: 3px; }
+}
