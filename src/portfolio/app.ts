@@ -124,6 +124,9 @@ const bootLines = [
 async function bootTerminal() {
   const body = $('#term-body');
   const token = ++typeToken;
+  bootDone = false;
+  $('#term-motion').textContent = 'Skip animation';
+  $('#term-hint').classList.remove('show');
   terminalIntro(body);
   for (const line of bootLines) {
     const output = addLine(body, line.html).lastElementChild;
@@ -157,7 +160,7 @@ function showTerminalMenu(body) {
 
   // live input
   makeInputLine(body, $('#terminal-screen').classList.contains('active'));
-  $('#term-skip').hidden = true;
+  $('#term-motion').textContent = 'Replay animation';
   $('#term-hint').classList.add('show');
   bootDone = true;
 }
@@ -214,6 +217,11 @@ function focusEnd(el) {
 function wireTerminal() {
   const screen = $('#terminal-screen');
   screen.addEventListener('click', (e) => {
+    if (e.target.closest('#term-motion')) {
+      if (bootDone) bootTerminal();
+      else finishTerminal();
+      return;
+    }
     const opt = e.target.closest('[data-go]');
     if (opt) { go(opt.dataset.go); return; }
     if (!bootDone) { finishTerminal(); return; }

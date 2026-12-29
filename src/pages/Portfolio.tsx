@@ -27,7 +27,7 @@ const Portfolio = () => {
             <div className="term-title">
               <b>jacqline&apos;s terminal</b>
             </div>
-            <button type="button" id="term-skip">Skip animation</button>
+            <button type="button" id="term-motion">Skip animation</button>
           </div>
           <div className="term-body" id="term-body"></div>
           <div className="hint" id="term-hint">

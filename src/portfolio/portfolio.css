@@ -95,7 +95,7 @@ a { color: inherit; text-decoration: none; }
   height: 38px; flex-shrink: 0;
   background: linear-gradient(180deg, var(--term-bar), var(--term-bar-2));
   display: flex; align-items: center; padding: 0 14px;
-  position: relative;
+  position: relative; gap: 8px;
 }
 .term-dots { display: flex; gap: 8px; }
 .term-dots i {
@@ -106,13 +106,12 @@ a { color: inherit; text-decoration: none; }
 .term-dots i:nth-child(2) { background: #C9C19F; }
 .term-dots i:nth-child(3) { background: #A6C2B0; }
 .term-title {
-  position: absolute; left: 0; right: 0; text-align: center;
+  margin: 0 auto; text-align: center;
   font-family: var(--mono); font-size: 12.5px; color: #514F61; letter-spacing: 0.01em;
   pointer-events: none;
 }
 .term-title b { font-weight: 500; }
-#term-skip {
-  margin-left: auto;
+#term-motion {
   padding: 3px 7px;
   border: 1px solid #827d99;
   border-radius: 5px;
@@ -121,13 +120,7 @@ a { color: inherit; text-decoration: none; }
   font: 10px var(--mono);
   cursor: pointer;
 }
-#term-skip:hover { background: #ffffff75; }
-.term-bar:has(#term-skip:not([hidden])) .term-title {
-  position: static;
-  margin: 0 auto;
-}
-.term-bar:has(#term-skip:not([hidden])) { gap: 8px; }
-
+#term-motion:hover { background: #ffffff75; }
 .term-body {
   flex: 1; overflow-y: auto;
   padding: 22px 24px 20px;
