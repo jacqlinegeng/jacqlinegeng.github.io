@@ -182,7 +182,7 @@ function typeNote(machine: HTMLElement, note: Note, open: () => void) {
 export function renderWriting(container: HTMLElement, notes: Note[], links: { substack: string }) {
   container.innerHTML = `<div class="page writing-page">
     <div class="writing-list">
-      <div class="page-eyebrow">field notes</div>
+      <div class="page-eyebrow">notes i took</div>
       <h1 class="page-title">writing</h1>
       <p class="page-sub">Essays and journal entries on building, attention, and first principles. Longer pieces live on <a href="${links.substack}" target="_blank" rel="noopener">Substack</a>.</p>
       <div class="writing-desk">${typewriter()}${drawer(notes)}</div>
