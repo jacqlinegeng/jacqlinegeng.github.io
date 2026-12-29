@@ -2,6 +2,22 @@ import "./appearance.css";
 
 export const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+export function prepareGrain() {
+  const root = document.documentElement;
+  if (root.style.getPropertyValue("--grain")) return;
+  const tile = document.createElement("canvas");
+  tile.width = tile.height = 120;
+  const context = tile.getContext("2d");
+  if (!context) return;
+  const noise = context.createImageData(tile.width, tile.height);
+  for (let i = 0; i < noise.data.length; i += 4) {
+    const shade = Math.random() * 255;
+    noise.data.set([shade, shade, shade, 14], i);
+  }
+  context.putImageData(noise, 0, 0);
+  root.style.setProperty("--grain", "url(" + tile.toDataURL() + ")");
+}
+
 function save(key: string, value: string) {
   try {
     localStorage.setItem(key, value);

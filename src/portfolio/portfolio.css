@@ -334,28 +334,6 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ============================================================
-   PROJECTS
-   ============================================================ */
-.proj-list { margin-top: 30px; border-top: 1px solid var(--line); }
-.proj-row {
-  display: grid; grid-template-columns: 1fr auto; gap: 14px 28px;
-  padding: 26px 8px; border-bottom: 1px solid var(--line);
-  cursor: pointer; position: relative; transition: background .18s, padding-left .18s;
-}
-.proj-row:hover { background: rgba(120,124,180,0.05); padding-left: 16px; }
-.proj-row .ttl { font-family: var(--serif); font-size: 30px; letter-spacing: -0.01em; margin: 0 0 7px; transition: color .15s; }
-.proj-row:hover .ttl { color: var(--lav-deep); }
-.proj-row .badge { font-family: var(--mono); font-size: 9.5px; color: var(--lav-deep); border: 1px solid var(--lav-mid); border-radius: 4px; padding: 2px 7px; letter-spacing: 0.08em; vertical-align: middle; margin-left: 10px; }
-.proj-row .dsc { font-size: 14px; line-height: 1.6; color: var(--ink-2); max-width: 60ch; }
-.proj-row .tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.proj-row .tech span { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); background: rgba(120,124,180,0.08); padding: 3px 8px; border-radius: 5px; }
-.proj-meta { text-align: right; font-family: var(--mono); }
-.proj-meta .yr { font-size: 13px; color: var(--ink); }
-.proj-meta .tg { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-top: 4px; }
-.proj-meta .go { font-size: 11px; color: var(--lav-deep); margin-top: 14px; opacity: 0; transition: opacity .15s; }
-.proj-row:hover .proj-meta .go { opacity: 1; }
-
-/* ============================================================
    WRITING
    ============================================================ */
 .note-list { margin-top: 28px; }
@@ -550,8 +528,6 @@ a { color: inherit; text-decoration: none; }
   .diary { padding: 28px 24px 32px; }
   .diary-body p { font-size: 15px; line-height: 30px; }
   .note-row { grid-template-columns: 1fr; gap: 4px; }
-  .proj-row { grid-template-columns: 1fr; }
-  .proj-meta { text-align: left; display: flex; gap: 14px; align-items: baseline; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; }

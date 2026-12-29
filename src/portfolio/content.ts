@@ -61,9 +61,9 @@ export function loadContent() {
       tech: ["React", "Node.js", "WebSocket", "FinAPI"], link: "https://vestibull.vercel.app/"
     },
     {
-      id: "3dviz", title: "3DViz", year: "2024", tag: "ML / Visualization",
-      desc: "Renders machine learning models as interactive 3D scenes: architectures, weights, and real time inference flows you can walk through rather than squint at.",
-      tech: ["Three.js", "React", "PyTorch", "WebGL"], link: "https://3dviz-animation.vercel.app/"
+      id: "3dviz", title: "3DViz", year: "2024", tag: "Live visuals",
+      desc: "A self-paced course in live visuals. Follow lessons from your first node network to 3D animation and live production, track your progress, and explore the tools behind each phase.",
+      tech: ["TouchDesigner", "Blender", "GLSL"], link: "https://3dviz-animation.vercel.app/"
     }
   ];
 

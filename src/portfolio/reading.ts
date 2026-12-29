@@ -1,4 +1,4 @@
-import { reducedMotion } from "./appearance";
+import { prepareGrain, reducedMotion } from "./appearance";
 import "./reading.css";
 
 interface Book {
@@ -16,22 +16,6 @@ const featured = new Set([
   "AI Engineering", "The Algebra of Wealth", "The Nvidia Way", "Thinking, Fast and Slow",
   "Atomic Habits", "The Defining Decade", "Zero to One",
 ]);
-
-function prepareGrain() {
-  const root = document.documentElement;
-  if (root.style.getPropertyValue("--grain")) return;
-  const tile = document.createElement("canvas");
-  tile.width = tile.height = 120;
-  const context = tile.getContext("2d");
-  if (!context) return;
-  const noise = context.createImageData(tile.width, tile.height);
-  for (let i = 0; i < noise.data.length; i += 4) {
-    const shade = Math.random() * 255;
-    noise.data.set([shade, shade, shade, 14], i);
-  }
-  context.putImageData(noise, 0, 0);
-  root.style.setProperty("--grain", "url(" + tile.toDataURL() + ")");
-}
 
 const colors = [
   "#3f5149",

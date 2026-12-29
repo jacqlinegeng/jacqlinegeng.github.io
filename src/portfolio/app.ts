@@ -5,6 +5,7 @@
    ============================================================ */
 import { loadContent } from "./content";
 import { renderProfile } from "./about";
+import { renderProjects } from "./projects";
 import { renderReading } from "./reading";
 import { initAppearance } from "./appearance";
 
@@ -267,6 +268,8 @@ function go(route) {
 }
 
 function home() {
+  // Stop any active embedded site, including cyberdeck audio, when leaving Projects.
+  $('#page-content .pc-site')?.remove();
   document.querySelector('.modal-bg')?.remove();
   document.querySelector('dialog.reader')?.close();
   $('#site-screen').classList.remove('active');
@@ -289,7 +292,7 @@ function syncHash() {
 function renderPage(route) {
   const c = $('#page-content');
   if (route === 'about')    return renderAbout(c);
-  if (route === 'projects') return renderProjects(c);
+  if (route === 'projects') return renderProjects(c, window.PROJECTS);
   if (route === 'writing')  return renderWriting(c);
   if (route === 'reading')  return renderReading(c, window.BOOKS);
   if (route === 'contact')  return renderContact(c);
@@ -340,32 +343,6 @@ function playPhotobooth() {
       if (!document.body.contains(clip)) return;
       requestAnimationFrame(() => requestAnimationFrame(() => clip.classList.add('open')));
     });
-}
-
-/* ---------- PROJECTS ---------- */
-function renderProjects(c) {
-  const P = window.PROJECTS;
-  c.innerHTML = `
-    <div class="page">
-      <div class="page-eyebrow">things I've made</div>
-      <h1 class="page-title">Projects</h1>
-      <p class="page-sub">A working notebook of products, experiments, and the studio I founded. Click any entry to visit it.</p>
-      <div class="proj-list">
-        ${P.map(p => `
-          <a class="proj-row" href="${p.link}" target="_blank" rel="noopener">
-            <div>
-              <h3 class="ttl">${p.title}${p.featured ? '<span class="badge">FOUNDER</span>' : ''}</h3>
-              <div class="dsc">${p.desc}</div>
-              <div class="tech">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>
-            </div>
-            <div class="proj-meta">
-              <div class="yr">${p.year}</div>
-              <div class="tg">${p.tag}</div>
-              <div class="go">visit &rarr;</div>
-            </div>
-          </a>`).join('')}
-      </div>
-    </div>`;
 }
 
 /* ---------- WRITING ---------- */
