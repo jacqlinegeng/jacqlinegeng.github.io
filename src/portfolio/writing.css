@@ -360,11 +360,11 @@ body:has(.writing-page) #petals { z-index: 1; }
 body:has(.writing-reader:not([hidden]),.writing-page.still) #petals { display: none; }
 .writing-page:has(.writing-reader:not([hidden])) { padding-top: 0; }
 .writing-reader {
-  --pitch: 34px;
-  --inset: clamp(48px,6vw,78px);
-  max-width: calc(64ch + 2 * var(--inset));
-  margin: auto;
-  font: 18px/var(--pitch) var(--type);
+  --pitch: 20px;
+  --inset: clamp(28px,3vw,44px);
+  max-width: calc(72ch + 2 * var(--inset));
+  margin: 0;
+  font: 12px/var(--pitch) var(--type);
   overflow-anchor: none;
 }
 .writing-tools {
@@ -380,16 +380,16 @@ body:has(.writing-reader:not([hidden]),.writing-page.still) #petals { display: n
 .writing-reader nav a:hover { text-decoration: underline; }
 .writing-paper {
   position: relative;
-  padding: var(--pitch) var(--inset) calc(2 * var(--pitch));
+  padding: var(--pitch) var(--inset);
   box-shadow: 0 0 0 1px var(--hairline), 0 2px var(--stock), 0 3px var(--hairline), 0 15px 30px -16px var(--shadow);
   border-radius: 4px;
   overflow-wrap: anywhere;
 }
 .writing-paper::before { right: auto; left: 7%; }
 .writing-paper > * { position: relative; margin: 0; }
-.writing-date { font-size: 15px; color: var(--faint); top: 1px; }
+.writing-date { font-size: 11.5px; color: var(--faint); top: 1px; }
 .writing-paper h1 {
-  font: bold 28px/var(--pitch) var(--type);
+  font: bold 16px/var(--pitch) var(--type);
   top: -2px;
   outline: none;
 }
@@ -400,14 +400,14 @@ body:has(.writing-reader:not([hidden]),.writing-page.still) #petals { display: n
   padding-left: 18px;
 }
 .writing-paper footer {
-  font-size: 14px;
+  font-size: 11px;
   color: var(--faint);
   top: 1px;
 }
 .writing-paper a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-.writing-page[data-type="modern"] .writing-reader { font-family: var(--sans); font-size: 16px; max-width: calc(54ch + 2 * var(--inset)); }
-.writing-page[data-type="modern"] .writing-paper h1 { top: -3px; font: 600 25px/var(--pitch) var(--sans); letter-spacing: -.015em; }
-.writing-page[data-type="modern"] .writing-paper blockquote { top: -1px; font: italic 22px/var(--pitch) var(--serif); }
+.writing-page[data-type="modern"] .writing-reader { font-family: var(--sans); font-size: 13px; max-width: calc(64ch + 2 * var(--inset)); }
+.writing-page[data-type="modern"] .writing-paper h1 { top: -3px; font: 600 18px/var(--pitch) var(--sans); letter-spacing: -.015em; }
+.writing-page[data-type="modern"] .writing-paper blockquote { top: -1px; font: italic 17px/var(--pitch) var(--serif); }
 .writing-page[data-type="modern"] :is(.writing-date,.writing-paper footer) { top: 2px; font: 12px/var(--pitch) var(--mono); }
 
 @media (max-width: 1100px) {
@@ -436,10 +436,10 @@ body:has(.writing-reader:not([hidden]),.writing-page.still) #petals { display: n
   .writing-page .tw-skip { right: -5px; padding-inline: 6px; }
   .writing-index { width: 100%; max-width: 510px; margin: 0 auto; }
   .writing-drawer { padding-inline: 10px; }
-  .writing-reader { --inset: 40px; --pitch: 32px; font-size: 17px; }
+  .writing-reader { --inset: 24px; --pitch: 19px; font-size: 12px; }
   .writing-date,.writing-paper footer { top: 0; }
   .writing-paper { padding-right: 18px; }
-  .writing-paper h1 { font-size: 24px; }
+  .writing-paper h1 { font-size: 15px; }
   .writing-tools { font-size: 11px; padding: 14px 0; }
   .writing-font button { padding-inline: 8px; }
   .writing-page:has(.writing-reader:not([hidden])) { padding-inline: 9px; }
