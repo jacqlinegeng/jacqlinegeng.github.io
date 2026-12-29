@@ -38,7 +38,7 @@ export function initAppearance() {
     mode.querySelector("span")!.textContent = mode.title;
     mode.setAttribute("aria-label", "Switch to " + mode.title);
     mode.querySelector("svg")!.innerHTML = dark
-      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4"/>'
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2.4v.8m0 17.6v.8M2.4 12h.8m17.6 0h.8M5.2 5.2l.5.5M18.3 18.3l.5.5M5.2 18.8l.5-.5M18.3 5.7l.5-.5"/>'
       : '<path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/>';
   }
   updateMode();
@@ -58,7 +58,9 @@ export function initAppearance() {
   function updatePetals() {
     falling.disabled = reducedMotion.matches;
     const visible = enabled && !reducedMotion.matches;
-    falling.setAttribute("aria-pressed", String(visible));
+    falling.classList.toggle("on", visible);
+    falling.querySelector("span")!.textContent = visible ? "petals on" : "petals off";
+    falling.title = reducedMotion.matches ? "Petals are off while reduced motion is on" : "Falling petals";
     sky.replaceChildren();
     if (!visible) return;
     const positions = [[4, 5], [30, 14], [54, 9], [83, 4], [96, 17]];

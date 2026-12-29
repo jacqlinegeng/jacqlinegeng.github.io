@@ -183,7 +183,7 @@ export function renderWriting(container: HTMLElement, notes: Note[], links: { su
   container.innerHTML = `<div class="page writing-page">
     <div class="writing-list">
       <div class="page-eyebrow">field notes</div>
-      <h1 class="page-title">Writing</h1>
+      <h1 class="page-title">writing</h1>
       <p class="page-sub">Essays and journal entries on building, attention, and first principles. Longer pieces live on <a href="${links.substack}" target="_blank" rel="noopener">Substack</a>.</p>
       <div class="writing-desk">${typewriter()}${drawer(notes)}</div>
     </div>

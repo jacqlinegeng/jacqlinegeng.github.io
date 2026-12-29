@@ -33,8 +33,8 @@ export function renderProjects(container: HTMLElement, projects: Project[]) {
   prepareGrain();
   container.innerHTML = `
     <div class="page projects-page">
-      <div class="page-eyebrow">things I've made</div>
-      <h1 class="page-title">Projects</h1>
+      <div class="page-eyebrow">things i've made</div>
+      <h1 class="page-title">projects</h1>
       <div class="pc-scene">
         <div class="pc-machine">
           <div class="pc-glass">${welcome()}</div>

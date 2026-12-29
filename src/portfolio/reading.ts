@@ -72,7 +72,7 @@ export function renderReading(el: HTMLElement, books: Book[]) {
   el.innerHTML = `
     <div class="page library">
       <div class="page-eyebrow">currently on my desk</div>
-      <h1 class="page-title">Reading</h1>
+      <h1 class="page-title">reading</h1>
       <p class="page-sub">${books.length} books logged · ${groups[0].books.length} in progress · ${groups[1].books.length} finished. A reading journal kept honestly.</p>
     </div>`;
   const page = el.querySelector<HTMLElement>(".library")!;

@@ -47,11 +47,6 @@ function fallbackCopy(text) {
 }
 
 const ICON = {
-  about:   '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="7" r="3"/><path d="M4 17c1-3.4 3.4-5 6-5s5 1.6 6 5"/></svg>',
-  projects:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6.5C3 5.7 3.7 5 4.5 5H8l1.5 1.6H15.5c.8 0 1.5.7 1.5 1.5v6.4c0 .8-.7 1.5-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5z"/></svg>',
-  writing: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16l1-3.6L13.2 4.2a1.6 1.6 0 0 1 2.3 0l.3.3a1.6 1.6 0 0 1 0 2.3L7.6 15z"/><path d="M12.5 5.5l2 2"/></svg>',
-  reading: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 5.5C8.5 4.3 6.6 4 4.5 4.2v10c2-.2 3.9 .1 5.5 1.3 1.6-1.2 3.5-1.5 5.5-1.3v-10C13.4 4 11.5 4.3 10 5.5z"/><path d="M10 5.5v10"/></svg>',
-  contact: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="14" height="11" rx="2"/><path d="m3.5 6.5 6.5 5 6.5-5"/></svg>',
   github:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>',
   linkedin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4v4H4V4Zm0 6h4v10H4V10Zm6 0h4v1.7c.6-.9 1.8-2 3.8-2 3.2 0 4.2 2.1 4.2 4.8V20h-4v-4.9c0-1.2-.4-2.1-1.5-2.1s-1.7.8-2 1.6c-.1.3-.1.7-.1 1V20h-4V10Z"/></svg>',
   x:       '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
@@ -234,7 +229,7 @@ function wireTerminal() {
    ============================================================ */
 function buildSidebar() {
   $('#side-nav').innerHTML = ROUTES.map(r =>
-    `<a href="#${r}" class="nav-item" data-go="${r}"><span class="ico">${ICON[r]}</span>${r}</a>`
+    `<a href="#${r}" class="nav-item" data-go="${r}">${r}<span class="slash" aria-hidden="true">/</span></a>`
   ).join('');
   $('#side-nav').addEventListener('click', (e) => {
     const it = e.target.closest('[data-go]');
@@ -263,7 +258,10 @@ function go(path) {
   $('#terminal-screen').classList.remove('active');
   $('#site-screen').classList.add('active');
   finishTerminal();
-  $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.go === route));
+  $$('.nav-item').forEach(n => {
+    if (n.dataset.go === route) n.setAttribute('aria-current', 'page');
+    else n.removeAttribute('aria-current');
+  });
   if (location.hash !== '#' + path) history.pushState(null, '', '#' + path);
   $('.content').scrollTop = 0;
   if (route === 'writing' && writing) return writing.sync();
@@ -310,8 +308,8 @@ function renderAbout(c) {
   const A = window.ABOUT;
   c.innerHTML = `
     <div class="page">
-      <div class="page-eyebrow">whoami</div>
-      <h1 class="page-title">About me</h1>
+      <div class="page-eyebrow">who am i</div>
+      <h1 class="page-title">about me</h1>
       <div class="about-grid" style="margin-top: 34px;">
         <section id="profile"></section>
         <div class="photobooth">
@@ -379,7 +377,7 @@ function renderContact(c) {
   c.innerHTML = `
     <div class="page">
       <div class="page-eyebrow">say hi</div>
-      <h1 class="page-title">Let&rsquo;s talk</h1>
+      <h1 class="page-title">let&rsquo;s talk</h1>
       <p class="page-sub">The fastest way to reach me is email. Otherwise, I&rsquo;m filed away in the usual places. Hover a folder to peek inside, click to open.</p>
       <div class="folder-grid">
         ${[emailFolder, ...otherItems].map(folderEl).join('')}

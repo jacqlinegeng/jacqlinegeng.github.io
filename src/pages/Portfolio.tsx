@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { initPortfolio } from "../portfolio/app";
+import signature from "../portfolio/jacqline-signature.svg?raw";
 import "../portfolio/portfolio.css";
 
 /**
@@ -39,33 +40,33 @@ const Portfolio = () => {
       {/* ============ SITE (diary + notion nav) ============ */}
       <div id="site-screen" className="screen">
         <aside className="sidebar">
-          <div className="brand" id="brand" title="back to terminal">
-            <div className="brand-top">
-              <div className="mark">j</div>
-              <div className="n">Jacqline Geng</div>
-            </div>
-            <div className="r">finance · tech · creativity</div>
-          </div>
+          {/* The signature is a trusted local file that carries its own label. */}
+          <button
+            type="button"
+            className="brand"
+            id="brand"
+            title="back to terminal"
+            dangerouslySetInnerHTML={{ __html: signature }}
+          />
 
-          <div className="side-nav-wrap">
-            <div className="side-nav" id="side-nav"></div>
-          </div>
+          <nav className="side-nav" id="side-nav" aria-label="Pages" />
 
           <div className="side-foot">
             <div className="settings">
               <button type="button" id="mode">
                 <svg viewBox="0 0 24 24" aria-hidden="true" />
-                <span />
+                <span className="label" />
               </button>
-              <button type="button" id="falling" aria-label="Falling petals" title="Falling petals">
+              <button type="button" id="falling">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 19Q1 6 16 3l-1 4 5-2Q22 19 5 19ZM3 22l10-11" />
                 </svg>
+                <span className="label" />
               </button>
-            </div>
-            <div className="back-term" id="back-term">
-              <span>↩</span>
-              <span>back to terminal</span>
+              <button type="button" id="back-term">
+                <span className="glyph" aria-hidden="true">↩</span>
+                <span className="label">back to terminal</span>
+              </button>
             </div>
             <div className="side-socials" id="side-socials"></div>
           </div>

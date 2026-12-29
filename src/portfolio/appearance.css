@@ -41,47 +41,9 @@
   }
 }
 
-.settings {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 0 6px;
-}
-.settings button {
-  font: 12px var(--mono);
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px;
-  border: none;
-  border-radius: 7px;
-  background: none;
-  color: var(--ink-2);
-  cursor: pointer;
-}
-.settings svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-.settings button:hover {
-  background: var(--lav-soft);
-  color: var(--lav-ink);
-}
-#falling[aria-pressed="true"] svg {
-  color: #b36b80;
-  fill: #e7a5b647;
-}
 .night #site-screen {
   color-scheme: dark;
   background: var(--paper);
-}
-.night .sidebar {
-  background: #151515;
 }
 .night .btn.primary {
   background: #bfc5ef;
@@ -89,9 +51,6 @@
 }
 .night .btn.primary:hover {
   background: #d3d8ff;
-}
-.night #falling[aria-pressed="true"] svg {
-  color: #f0b7c5;
 }
 @media (prefers-reduced-motion: reduce) {
   .petal {
