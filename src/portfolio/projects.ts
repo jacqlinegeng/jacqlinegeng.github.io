@@ -90,6 +90,7 @@ export function renderProjects(container: HTMLElement, projects: Project[]) {
     controls.hidden = false;
     open.href = project.link;
     showProject(glass, project, unload);
+    fitToGlass(glass);
     info.innerHTML = `<div><h2>${project.title}</h2><p>${project.desc}</p>
       <small>${project.year} · ${project.tech.join(" · ")}</small></div>
       <a href="${project.link}" target="_blank" rel="noopener">Open project ↗</a>`;
@@ -99,11 +100,27 @@ export function renderProjects(container: HTMLElement, projects: Project[]) {
     }
   }
 
+  new ResizeObserver(() => fitToGlass(glass)).observe(glass);
   eject.onclick = unload;
   home.onclick = unload;
   buttons.forEach((button, index) => {
     wireCartridge(button, machine, () => load(button, index));
   });
+}
+
+/* On phones and tablets the PC screen is only about 200 to 370px wide, so a
+   scaled-down desktop page would be unreadable. There the project loads at
+   phone width instead and shows its own mobile layout. The breakpoint matches
+   the site's mobile layout; desktop keeps the CSS scale. */
+const mobileLayout = matchMedia("(max-width: 860px)");
+const PHONE_VIEW = 390;
+
+function fitToGlass(glass: HTMLElement) {
+  const frame = glass.querySelector<HTMLIFrameElement>(".pc-site");
+  if (!frame) return;
+  const width = glass.clientWidth;
+  if (width && mobileLayout.matches) frame.style.setProperty("--scale", String(width / PHONE_VIEW));
+  else frame.style.removeProperty("--scale");
 }
 
 function showProject(glass: HTMLElement, project: Project, unload: () => void) {

@@ -62,8 +62,11 @@ a { color: inherit; text-decoration: none; }
    TERMINAL  (home / boot)
    ============================================================ */
 #terminal-screen {
+  /* One column that never grows past the screen, so the window stays centred on phones. */
   display: grid; place-items: center;
-  padding: 24px;
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+  padding: clamp(14px, 4vw, 24px);
   background:
     radial-gradient(900px 600px at 50% 18%, #F0EEF7, transparent 70%),
     linear-gradient(160deg, #ECEAF3 0%, #E6E4EE 55%, #E1DFEC 100%);
@@ -75,8 +78,9 @@ a { color: inherit; text-decoration: none; }
 }
 .terminal {
   position: relative;
-  width: min(760px, 94vw);
+  width: 100%;
   height: min(460px, 74vh);
+  height: min(460px, 74dvh);
   background: var(--term-bg);
   border-radius: 14px;
   box-shadow:
@@ -181,6 +185,25 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.04em; opacity: 0; transition: opacity .5s; pointer-events: none;
 }
 .hint.show { opacity: 0.8; }
+
+/* Phones: the window fills the width, so give the text more room
+   and keep the hint clear of the last line. */
+@media (max-width: 560px) {
+  .term-bar { padding: 0 12px; gap: 6px; }
+  .term-dots { gap: 7px; }
+  .term-title { min-width: 0; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #term-motion { flex-shrink: 0; padding: 3px 6px; }
+  .term-body { padding: 18px 16px 36px; }
+}
+@media (max-width: 350px) {
+  .term-title { display: none; }
+  #term-motion { margin-left: auto; }
+  .term-body, .term-opt, .term-input { font-size: 13px; }
+}
+/* iPhones zoom into any text field set below 16px, and stay zoomed in. */
+@media (pointer: coarse) {
+  .term-input { font-size: 16px; }
+}
 
 /* ============================================================
    SITE  (diary + notion nav)
@@ -356,8 +379,10 @@ a { color: inherit; text-decoration: none; }
 .expand-btn:hover { border-color: var(--lav-mid); background: var(--lav-soft); }
 
 /* Modal and button styles */
-.modal-bg { position: fixed; inset: 0; z-index: 200; background: rgba(28,27,40,0.4); backdrop-filter: blur(7px); display: grid; place-items: center; padding: 20px; animation: page-in .25s; }
+.modal-bg { position: fixed; inset: 0; z-index: 200; background: rgba(28,27,40,0.4); backdrop-filter: blur(7px); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 20px; animation: page-in .25s; overflow-y: auto; }
 .modal {
+  /* Auto margins centre it but let a short screen scroll to its top. */
+  margin-block: auto;
   width: 560px; max-width: 100%; background: var(--card); border-radius: 12px; overflow: hidden;
   box-shadow: 0 40px 80px -30px rgba(28,27,40,0.6); border: 1px solid var(--line);
 }
@@ -469,7 +494,7 @@ a { color: inherit; text-decoration: none; }
   .brand { margin-left: 0; }
   .brand svg { width: auto; height: 44px; }
   .side-nav { grid-column: 1 / 3; flex-direction: row; justify-content: space-between; margin: 0 -4px; }
-  .nav-item { font-size: clamp(14px, 3.9vw, 16px); }
+  .nav-item { font-size: clamp(13px, 3.9vw, 16px); }
   .side-foot { grid-area: 1 / 2; margin: 0; padding: 0; border: 0; }
   .settings { display: flex; margin-right: -11px; }
   .settings button { width: 40px; height: 44px; justify-content: center; }
@@ -501,6 +526,18 @@ a { color: inherit; text-decoration: none; }
   .pb-slot { top: 0; bottom: 0; right: auto; width: 34px; height: auto; }
   .pb-mouth { top: 16px; bottom: 16px; left: 13px; right: auto; width: 12px; height: auto; padding: 4px 0; }
   .pb-mouth-inner { width: 4px; height: 100%; }
+}
+@media (max-width: 480px) {
+  .em-body { padding: 26px 22px 20px; }
+  .em-foot { padding: 14px 22px 22px; }
+  .em-row { flex-wrap: wrap; row-gap: 10px; padding: 12px 14px; }
+  /* The address stays whole; Copy drops to its own line when there's no room. */
+  .em-addr { flex: 1 0 auto; max-width: calc(100% - 30px); font-size: 13px; }
+  .em-copy { margin-left: auto; }
+}
+@media (max-width: 360px) {
+  .read-h { gap: 8px; }
+  .read-h .lbl { font-size: 24px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; }
