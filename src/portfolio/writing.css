@@ -1,3 +1,13 @@
+/* TT2020 by Fredrick R. Brennan (SIL OFL 1.1), subset to Latin. Scaled so a
+   character is .6em wide, like a pica typewriter. */
+@font-face {
+  font-family: "TT2020";
+  src: url("./tt2020-latin.woff2") format("woff2");
+  size-adjust: 109.7%;
+  ascent-override: 71.2%;
+  descent-override: 31.2%;
+  font-display: swap;
+}
 .page.writing-page {
   --buttercream: #F3E8D2;
   --stock: #FFFBF1;
@@ -28,7 +38,7 @@
   --hairline: color-mix(in srgb, var(--edge) 48%, var(--clear));
   --relief: color-mix(in srgb, var(--gloss) 64%, var(--clear));
   --clear: transparent;
-  --type: "Courier Prime", var(--mono);
+  --type: "TT2020", "Courier New", monospace;
   max-width: 1260px;
   padding-top: clamp(24px, 4vh, 50px);
   padding-bottom: 58px;
@@ -313,8 +323,16 @@
   letter-spacing: -.025em;
   text-wrap: balance;
 }
+/* The outline is a hairline, so ink it up to the weight of a cloth ribbon.
+   Titles are struck twice. There is no italic on a typewriter. */
+[data-type="retro"] :is(.tw-sheet,.writing-paper), [data-type="retro"] :is(.tw-sheet,.writing-paper) *, .writing-card strong {
+  -webkit-text-stroke: .028em;
+  font-synthesis: none;
+}
+[data-type="retro"] :is(.tw-sheet strong, .writing-paper h1) { -webkit-text-stroke-width: .05em; }
+[data-type="retro"] .writing-paper blockquote { font-style: normal; }
 .writing-card strong, [data-type="retro"] :is(.tw-sheet,.writing-paper) {
-  text-shadow: .3px .15px .55px currentColor, -.35px .2px .8px var(--shadow);
+  text-shadow: 0 0 .7px color-mix(in srgb, currentColor 45%, transparent);
 }
 .page.writing-page:has(.writing-reader[hidden]) { padding-bottom: 20px; }
 .writing-handle {

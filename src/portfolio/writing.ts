@@ -1,7 +1,4 @@
 import { reducedMotion } from "./appearance";
-import "@fontsource/courier-prime/latin-400.css";
-import "@fontsource/courier-prime/latin-400-italic.css";
-import "@fontsource/courier-prime/latin-700.css";
 import "./writing.css";
 
 interface Note {
