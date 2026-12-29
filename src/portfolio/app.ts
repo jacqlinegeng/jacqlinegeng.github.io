@@ -71,15 +71,15 @@ function init() {
   buildSidebar();
   const hash = location.hash.replace('#', '');
   if (ROUTES.includes(hash)) {
-    // land directly on the requested page; boot terminal silently in background
+    // Land directly on the requested page.
     $('#terminal-screen').classList.remove('active');
     $('#site-screen').classList.add('active');
     $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.go === hash));
     renderPage(hash);
-    // still run terminal boot so snapshot is captured (off-screen)
-    bootTerminal();
+    finishTerminal();
   } else {
-    bootTerminal();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) finishTerminal();
+    else bootTerminal();
   }
   window.addEventListener('hashchange', syncHash);
 }
@@ -108,58 +108,56 @@ function scrollTermBottom() {
    ============================================================ */
 let bootDone = false;
 let bootSnapshot = '';
-let skip = false;
+function terminalIntro(body) {
+  body.innerHTML = '';
+  const stamp = new Date().toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  addLine(body, `<span class="t-dim">last login: ${stamp} on console</span>`);
+}
+
+const bootLines = [
+  { html: `${PROMPT}<span class="cmd"></span>`, text: ' ./welcome', speed: 34, pause: 260 },
+  { html: '<span class="t-out"></span>', text: "welcome to Jacqline's terminal", speed: 38, pause: 420 },
+  { html: `${PROMPT}<span class="cmd"></span>`, text: ' ls', speed: 40, pause: 200 },
+  { html: '<span class="t-accent"></span>', text: 'where would you like to go next?', speed: 30, pause: 0 },
+];
 
 async function bootTerminal() {
   const body = $('#term-body');
-  body.innerHTML = '';
   const token = ++typeToken;
+  terminalIntro(body);
+  for (const line of bootLines) {
+    const output = addLine(body, line.html).lastElementChild;
+    await typeInto(output, line.text, line.speed, token);
+    if (token !== typeToken) return;
+    if (line.pause) await wait(line.pause);
+    if (token !== typeToken) return;
+  }
+  showTerminalMenu(body);
+}
 
-  // last login
-  const d = new Date();
-  const stamp = d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-  addLine(body, `<span class="t-dim">last login: ${stamp} on console</span>`);
+function finishTerminal() {
+  if (bootDone) return;
+  typeToken++;
+  const body = $('#term-body');
+  terminalIntro(body);
+  for (const line of bootLines) {
+    addLine(body, line.html).lastElementChild.textContent = line.text;
+  }
+  showTerminalMenu(body);
+}
 
-  // command: welcome
-  const l1 = addLine(body, `${PROMPT}<span class="cmd"></span>`);
-  await typeInto(l1.querySelector('.cmd'), ' ./welcome', 34, token);
-  if (token !== typeToken) return;
-  await wait(skip ? 0 : 260);
-
-  // output: welcome message (program output — distinct color)
-  const o1 = addLine(body, `<span class="t-out"></span>`);
-  await typeInto(o1.querySelector('.t-out'), "welcome to Jacqline's terminal", 38, token);
-  if (token !== typeToken) return;
-  await wait(skip ? 0 : 420);
-
-  // command: ls
-  const l2 = addLine(body, `${PROMPT}<span class="cmd"></span>`);
-  await typeInto(l2.querySelector('.cmd'), ' ls', 40, token);
-  if (token !== typeToken) return;
-  await wait(skip ? 0 : 200);
-
-  // output: question
-  const o2 = addLine(body, `<span class="t-accent"></span>`);
-  await typeInto(o2.querySelector('.t-accent'), 'where would you like to go next?', 30, token);
-  if (token !== typeToken) return;
-
+function showTerminalMenu(body) {
   // options
   const opts = document.createElement('div');
   opts.className = 'term-options';
-  opts.innerHTML = ROUTES.map(r => `<button class="term-opt" data-go="${r}"><span class="arrow">&rsaquo;</span>${r}</button>`).join('');
+  opts.innerHTML = ROUTES.map(r => `<button class="term-opt show" data-go="${r}"><span class="arrow">&rsaquo;</span>${r}</button>`).join('');
   body.appendChild(opts);
-  const optEls = $$('.term-opt', opts);
-  for (let i = 0; i < optEls.length; i++) {
-    await wait(skip ? 0 : 90);
-    optEls[i].classList.add('show');
-  }
-  scrollTermBottom();
-
   // snapshot of the clean booted state (used to reset on Enter)
   bootSnapshot = body.innerHTML;
 
   // live input
-  makeInputLine(body, true);
+  makeInputLine(body, $('#terminal-screen').classList.contains('active'));
+  $('#term-skip').hidden = true;
   $('#term-hint').classList.add('show');
   bootDone = true;
 }
@@ -190,11 +188,11 @@ function onInputKey(e) {
   if (e.key === 'Enter') {
     e.preventDefault();
     const val = input.textContent.trim().toLowerCase();
-    // freeze current line
-    input.setAttribute('contenteditable', 'false');
-    input.closest('.term-input-line').querySelector('.term-caret').remove();
-    // valid command -> navigate (delightful, still no text output)
-    if (ROUTES.includes(val)) { go(val); return; }
+    if (ROUTES.includes(val)) {
+      input.textContent = '';
+      go(val);
+      return;
+    }
     // otherwise: clear the terminal back to the booted state, fresh prompt
     const body = $('#term-body');
     if (bootSnapshot) body.innerHTML = bootSnapshot;
@@ -203,6 +201,7 @@ function onInputKey(e) {
 }
 
 function focusEnd(el) {
+  if (!el.isConnected || !el.closest('#terminal-screen.active')) return;
   el.focus();
   const range = document.createRange();
   range.selectNodeContents(el);
@@ -217,7 +216,7 @@ function wireTerminal() {
   screen.addEventListener('click', (e) => {
     const opt = e.target.closest('[data-go]');
     if (opt) { go(opt.dataset.go); return; }
-    if (!bootDone) { skip = true; return; }
+    if (!bootDone) { finishTerminal(); return; }
     const input = $('.term-input[contenteditable="true"]');
     if (input && !window.getSelection().toString()) focusEnd(input);
   });
@@ -247,11 +246,12 @@ function buildSidebar() {
 
 function go(route) {
   if (!ROUTES.includes(route)) return;
-  typeToken++; // cancel any terminal typing
+
   document.querySelector('.modal-bg')?.remove();
   document.querySelector('dialog.reader')?.close();
   $('#terminal-screen').classList.remove('active');
   $('#site-screen').classList.add('active');
+  finishTerminal();
   $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.go === route));
   if (location.hash !== '#' + route) history.replaceState(null, '', '#' + route);
   renderPage(route);
@@ -264,6 +264,7 @@ function home() {
   $('#site-screen').classList.remove('active');
   $('#terminal-screen').classList.add('active');
   history.replaceState(null, '', location.pathname);
+  finishTerminal();
   const input = $('.term-input[contenteditable="true"]');
   if (input) setTimeout(() => focusEnd(input), 60);
 }
