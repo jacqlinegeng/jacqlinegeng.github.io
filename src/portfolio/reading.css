@@ -6,11 +6,14 @@
   --fill: var(--lav);
   --empty: var(--card);
   --shadow: 0 12px 20px -6px #1c1b2055;
-  max-width: 1060px;
-  margin: 0;
+  max-width: 1260px;
   padding: 34px 40px 20px;
   text-transform: lowercase;
 }
+@media (min-width: 1101px) {
+  .page.reading-page { padding-left: min(4vw, 60px); }
+}
+.reading-carousel, .reading-index { max-width: 980px; }
 .night .reading-page {
   --rose: #eda0b6;
   --muted: #aaa6b6;
