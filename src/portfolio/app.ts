@@ -59,6 +59,7 @@ const ICON = {
 const ROUTES = ['about', 'projects', 'writing', 'reading', 'contact'];
 const routeName = path => path.startsWith('writing/') ? 'writing' : path;
 let writing;
+let reading;
 const PROMPT = '<span class="t-prompt">jacqline@portfolio <span class="at">~</span> %</span>';
 let typeToken = 0;
 
@@ -254,7 +255,8 @@ function go(path) {
   if (!ROUTES.includes(route)) return;
 
   document.querySelector('.modal-bg')?.remove();
-  document.querySelector('dialog.reader')?.close();
+  reading?.destroy();
+  reading = undefined;
   $('#terminal-screen').classList.remove('active');
   $('#site-screen').classList.add('active');
   finishTerminal();
@@ -276,7 +278,8 @@ function home() {
   // Stop any active embedded site, including cyberdeck audio, when leaving Projects.
   $('#page-content .pc-site')?.remove();
   document.querySelector('.modal-bg')?.remove();
-  document.querySelector('dialog.reader')?.close();
+  reading?.destroy();
+  reading = undefined;
   $('#site-screen').classList.remove('active');
   $('#terminal-screen').classList.add('active');
   if (location.hash) history.pushState(null, '', location.pathname + location.search);
@@ -299,7 +302,7 @@ function renderPage(route) {
   if (route === 'about')    return renderAbout(c);
   if (route === 'projects') return renderProjects(c, window.PROJECTS);
   if (route === 'writing')  writing = renderWriting(c, window.NOTES, window.LINKS);
-  if (route === 'reading')  return renderReading(c, window.BOOKS);
+  if (route === 'reading')  reading = renderReading(c, window.BOOKS);
   if (route === 'contact')  return renderContact(c);
 }
 
