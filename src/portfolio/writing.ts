@@ -184,7 +184,7 @@ export function renderWriting(container: HTMLElement, notes: Note[], links: { su
     <div class="writing-list">
       <div class="page-eyebrow">notes i took</div>
       <h1 class="page-title">writing</h1>
-      <p class="page-sub">Essays and journal entries on building, attention, and first principles. Longer pieces live on <a href="${links.substack}" target="_blank" rel="noopener">Substack</a>.</p>
+      <p class="page-sub">My longer pieces live on <a href="${links.substack}" target="_blank" rel="noopener">Substack</a>.</p>
       <div class="writing-desk">${typewriter()}${drawer(notes)}</div>
     </div>
     <div class="writing-reader" hidden></div>
