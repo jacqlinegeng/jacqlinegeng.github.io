@@ -88,6 +88,18 @@
   object-fit: cover;
   pointer-events: none;
 }
+/* These wider, white-backed editions have lettering right up to the trim. */
+.book-cover img:is(
+  [src$="/designing-data-intensive-applications.webp"],
+  [src$="/designing-machine-learning-systems.webp"],
+  [src$="/system-design-interview-fundamentals.webp"],
+  [src$="/grokking-algorithms.webp"],
+  [src$="/hands-on-large-language-models.webp"],
+  [src$="/ogilvy-on-advertising.webp"]
+) {
+  object-fit: contain;
+  background: white;
+}
 .book-jacket {
   position: relative;
   overflow: hidden;
