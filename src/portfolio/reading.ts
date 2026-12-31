@@ -314,7 +314,7 @@ export function renderReading(container: HTMLElement, books: Book[]) {
   container.innerHTML = `<div class="page reading-page">
     <div class="page-eyebrow">currently on my desk</div>
     <h1 class="page-title">reading</h1>
-    <p class="page-sub">${count(books.length)}, ${finished.length} finished, no regrets.
+    <p class="page-sub">${count(books.length)}, ${finished.length} finished, but here's 
       <a href="#writing/why-i-read-half-of-books">why I read half of books</a></p>
     <section class="reading-carousel" aria-label="All books" aria-roledescription="carousel">
       <div class="reading-track" aria-hidden="true"></div>

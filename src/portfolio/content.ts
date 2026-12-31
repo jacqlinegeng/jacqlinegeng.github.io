@@ -6,8 +6,8 @@
    ============================================================ */
 export const contact = {
   eyebrow: "say hi",
-  title: "let's talk",
-  intro: "pick a bubble and tell tiny me what's on your mind.",
+  title: "let's chat?",
+  intro: "Tell me what's on your mind.",
   mood: "today's mood",
   outfits: [
     {
