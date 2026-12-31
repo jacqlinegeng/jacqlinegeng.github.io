@@ -11,10 +11,14 @@
   animation-name: contact-open;
   overflow-x: clip;
   min-height: 100dvh;
-  max-width: 1080px;
+  max-width: 1260px;
   padding: 34px 40px 14px;
-  margin: 0;
 }
+/* Share the left edge of the Reading and Projects pages. */
+@media (min-width: 1101px) {
+  .page.contact-page { padding-left: min(4vw, 60px); }
+}
+.contact-stage, .contact-footer { width: 100%; max-width: 1000px; }
 .night .contact-page {
   --muted: #aaa6b6;
   --card: #1b1a21;
