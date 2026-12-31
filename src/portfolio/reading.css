@@ -61,7 +61,7 @@
 .reading-carousel { position: relative; margin-top: 10px; }
 .reading-track {
   position: relative;
-  height: 236px;
+  height: 284px;
   perspective: 1100px;
   overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, black 13%, black 87%, transparent);
@@ -74,10 +74,12 @@
 .book-cover {
   position: absolute;
   left: 50%;
-  top: 14px;
-  margin-left: -66px;
-  width: 132px;
-  height: 198px;
+  top: 12px;
+  /* Full size at the front. reading.ts scales the rest down to 132 by 198. */
+  margin-left: -82.5px;
+  width: 165px;
+  height: 247.5px;
+  transform-origin: 50% 100%;
   overflow: hidden;
   border-radius: 2px 5px 5px 2px;
   background: var(--paper);
@@ -104,6 +106,7 @@
   background: white;
 }
 .book-jacket {
+  zoom: 1.25;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -214,7 +217,7 @@
 .reading-controls {
   position: absolute;
   right: 0;
-  top: 239px;
+  top: 287px;
 }
 .reading-controls button, .reading-pager button {
   display: grid;

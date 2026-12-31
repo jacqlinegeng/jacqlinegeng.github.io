@@ -12,6 +12,9 @@ interface Book {
 }
 
 const pageSize = 18;
+// Dock-style magnification: covers grow by `peak` at the front, fading to nothing `reach` books away.
+// Covers are laid out at full magnified size in CSS and scaled down, so the front one stays sharp.
+const magnify = { peak: 1.25, reach: 2, width: 132 };
 const years = ["all", "2026", "2025", "2024", "2023", "2022", "2021"];
 const months = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
 const wrap = (i: number, length: number) => ((i % length) + length) % length;
@@ -126,9 +129,16 @@ function carousel(page: HTMLElement, books: Book[], signal: AbortSignal) {
       if (face.hidden !== hidden) face.hidden = hidden;
       if (hidden) return;
       const turn = Math.max(-1, Math.min(1, offset));
-      const x = turn * 122 + (offset - turn) * 78;
+      const near = Math.min(distance, magnify.reach);
+      const angle = Math.PI * near / magnify.reach;
+      const swell = (1 + Math.cos(angle)) / 2;
+      const scale = (1 + (magnify.peak - 1) * swell) / magnify.peak;
+      // The area under the swell is the room the magnified covers need, so the others slide aside by that much.
+      const room = (near + Math.sin(angle) * magnify.reach / Math.PI) / 2;
+      const push = Math.sign(offset) * room * magnify.width * (magnify.peak - 1);
+      const x = turn * 122 + (offset - turn) * 78 + push;
       const z = -Math.abs(turn) * 120;
-      face.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${-turn * 42}deg)`;
+      face.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${-turn * 42}deg) scale(${scale})`;
       face.style.zIndex = String(Math.round(1000 - distance * 100));
     });
     if (loop.length) describe(loop[wrap(Math.round(position), loop.length)]);
