@@ -11,21 +11,21 @@ export const contact = {
   mood: "today's mood",
   outfits: [
     {
-      label: "off duty",
+      label: "cozy vibes",
       alt: "a porcelain doll of Jacqline in a cream sweater and jeans",
       model: "/doll/doll-off-duty.glb",
       image: "/doll/doll-off-duty.webp",
       fullSpin: false,
     },
     {
-      label: "business formal",
+      label: "bschool chic",
       alt: "a porcelain doll of Jacqline in a black suit and ivory blouse",
       model: "/doll/doll-boardroom.glb",
       image: "/doll/doll-boardroom.webp",
       fullSpin: false,
     },
     {
-      label: "girls night out",
+      label: "glam night",
       alt: "a porcelain doll of Jacqline in a black velvet gown with ivory faux fur trim",
       model: "/doll/doll-gala.glb",
       image: "/doll/doll-gala.webp",
