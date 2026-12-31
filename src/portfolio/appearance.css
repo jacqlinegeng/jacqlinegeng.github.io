@@ -45,13 +45,6 @@
   color-scheme: dark;
   background: var(--paper);
 }
-.night .btn.primary {
-  background: #bfc5ef;
-  color: #161621;
-}
-.night .btn.primary:hover {
-  background: #d3d8ff;
-}
 @media (prefers-reduced-motion: reduce) {
   .petal {
     display: none;

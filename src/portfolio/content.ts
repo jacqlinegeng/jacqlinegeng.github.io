@@ -4,6 +4,55 @@
    Assigned to window.* so the page logic (app.ts) can read it.
    Edit text/books/projects here.
    ============================================================ */
+export const contact = {
+  eyebrow: "say hi",
+  title: "let's talk",
+  intro: "pick a bubble and tell tiny me what's on your mind.",
+  mood: "today's mood",
+  outfits: [
+    {
+      label: "off duty",
+      alt: "a porcelain doll of Jacqline in a cream sweater and jeans",
+      model: "/doll/doll-off-duty.glb",
+      image: "/doll/doll-off-duty.webp",
+      fullSpin: false,
+    },
+    {
+      label: "in the boardroom",
+      alt: "a porcelain doll of Jacqline in a black suit and ivory blouse",
+      model: "/doll/doll-boardroom.glb",
+      image: "/doll/doll-boardroom.webp",
+      fullSpin: false,
+    },
+    {
+      label: "out tonight",
+      alt: "a porcelain doll of Jacqline in a black velvet gown with ivory faux fur trim",
+      model: "/doll/doll-gala.glb",
+      image: "/doll/doll-gala.webp",
+      fullSpin: false,
+    },
+  ],
+  lines: ["oh hi, that tickles", "careful, i am porcelain", "pick a bubble, i am listening"],
+  topics: [
+    { label: "collaborate", questions: ["what are you building?", "where do i fit in?", "what's your timeline?"] },
+    { label: "research", questions: ["what's the topic?", "which lab or school?", "anything i should read first?"] },
+    { label: "speaking", questions: ["what's the event, and when?", "who's in the room?", "talk, panel or workshop?"] },
+    {
+      label: "just say hi",
+      questions: ["what's on your mind?"],
+      ideas: ["ask me why i left consulting", "tell me about a book you gave up on", "what are you building this weekend?"],
+    },
+  ],
+  lastQuestion: "and who should i say this is from?",
+  missingAnswer: "just a few words is fine",
+  missingName: "a name helps me write back",
+  preview: "here's what i'll pass along.",
+  notice: "nothing is sent until you press send in your own email.",
+  footer: "prefer to skip the chat?",
+  mailTitle: "almost there",
+  mailHint: "pick where to write it. your message opens ready to send.",
+};
+
 export function loadContent() {
   /* ============ Content ============ */
 
@@ -194,8 +243,8 @@ export function loadContent() {
   ];
 
   window.LINKS = {
-    email: "jacqlinegeng@gmail.com",
-    email2: "jigeng28@gsb.columbia.edu",
+    get email() { return ["jacqlinegeng", "gmail.com"].join("@"); },
+    get email2() { return ["jigeng28", "gsb.columbia.edu"].join("@"); },
     github: "https://github.com/jacqlinegeng",
     linkedin: "https://www.linkedin.com/in/jacqlinegeng/",
     x: "https://x.com/inthecosmicdust",

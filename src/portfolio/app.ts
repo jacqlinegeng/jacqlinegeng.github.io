@@ -8,6 +8,7 @@ import { renderProfile } from "./about";
 import { renderWriting } from "./writing";
 import { renderProjects } from "./projects";
 import { renderReading } from "./reading";
+import { renderContact } from "./contact";
 import { initAppearance } from "./appearance";
 
 export function initPortfolio() {
@@ -25,41 +26,18 @@ const wait = (ms) => new Promise(r => setTimeout(r, ms));
 /* resolve a URL to an inlined blob (standalone build) or fall back to the URL */
 const R = (u) => (u && window.__resources && window.__resources[u]) || u;
 
-/* Robust clipboard copy with execCommand fallback for sandboxed iframes */
-function copyText(text) {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
-    } else {
-      fallbackCopy(text);
-    }
-  } catch (e) { fallbackCopy(text); }
-}
-function fallbackCopy(text) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.setAttribute('readonly', '');
-  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
-  document.body.appendChild(ta);
-  ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
-  try { document.execCommand('copy'); } catch (e) {}
-  document.body.removeChild(ta);
-}
-
 const ICON = {
   github:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>',
   linkedin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4v4H4V4Zm0 6h4v10H4V10Zm6 0h4v1.7c.6-.9 1.8-2 3.8-2 3.2 0 4.2 2.1 4.2 4.8V20h-4v-4.9c0-1.2-.4-2.1-1.5-2.1s-1.7.8-2 1.6c-.1.3-.1.7-.1 1V20h-4V10Z"/></svg>',
   x:       '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
   substack:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v2.6H4zM4 9.1h16V21l-8-4-8 4z"/></svg>',
-  spotify: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7 10c3-1 7-1 10 1M7.5 13c2.5-.8 5.5-.5 8 1M8 16c2-.6 4-.4 6 .7"/></svg>',
-  mail:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>',
-  arrow:   '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h8M8.5 4l4 4-4 4"/></svg>'
 };
 
 const ROUTES = ['about', 'projects', 'writing', 'reading', 'contact'];
 const routeName = path => path.startsWith('writing/') ? 'writing' : path;
 let writing;
 let reading;
+let contact;
 const PROMPT = '<span class="t-prompt">jacqline@portfolio <span class="at">~</span> %</span>';
 let typeToken = 0;
 
@@ -254,7 +232,8 @@ function go(path) {
   const route = routeName(path);
   if (!ROUTES.includes(route)) return;
 
-  document.querySelector('.modal-bg')?.remove();
+  contact?.destroy();
+  contact = undefined;
   reading?.destroy();
   reading = undefined;
   $('#terminal-screen').classList.remove('active');
@@ -277,7 +256,8 @@ function home() {
   writing = undefined;
   // Stop any active embedded site, including cyberdeck audio, when leaving Projects.
   $('#page-content .pc-site')?.remove();
-  document.querySelector('.modal-bg')?.remove();
+  contact?.destroy();
+  contact = undefined;
   reading?.destroy();
   reading = undefined;
   $('#site-screen').classList.remove('active');
@@ -303,7 +283,7 @@ function renderPage(route) {
   if (route === 'projects') return renderProjects(c, window.PROJECTS);
   if (route === 'writing')  writing = renderWriting(c, window.NOTES, window.LINKS);
   if (route === 'reading')  reading = renderReading(c, window.BOOKS);
-  if (route === 'contact')  return renderContact(c);
+  if (route === 'contact')  contact = renderContact(c, () => window.LINKS.email);
 }
 
 /* ---------- ABOUT ---------- */
@@ -351,78 +331,4 @@ function playPhotobooth() {
       if (!document.body.contains(clip)) return;
       requestAnimationFrame(() => requestAnimationFrame(() => clip.classList.add('open')));
     });
-}
-
-/* ---------- CONTACT (folder gallery) ---------- */
-function renderContact(c) {
-  const L = window.LINKS;
-  const otherItems = [
-    { k: 'substack', v: 'incosmicdust', href: L.substack, c1: '#EAE4D8', c2: '#C4B495', ico: ICON.substack },
-    { k: 'github', v: 'jacqlinegeng', href: L.github, c1: '#DBD7E8', c2: '#B3AECB', ico: ICON.github },
-    { k: 'linkedin', v: 'jacqlinegeng', href: L.linkedin, c1: '#D6DEEB', c2: '#A4B7D1', ico: ICON.linkedin },
-    { k: 'x / twitter', v: 'inthecosmicdust', href: L.x, c1: '#E5E2E8', c2: '#BAB6C2', ico: ICON.x },
-    { k: 'spotify', v: 'on rotation', href: L.spotify, c1: '#DCE5DF', c2: '#A9C2B0', ico: ICON.spotify }
-  ];
-  const folderEl = (it) => `
-    <a class="fol" href="${it.href || '#'}" ${it.href ? 'target="_blank"' : ''} ${it.act ? `data-act="${it.act}"` : ''} style="--f1:${it.c1};--f2:${it.c2}">
-      <span class="folder">
-        <span class="f-back"><span class="f-tab"></span></span>
-        <span class="f-paper p1"></span>
-        <span class="f-paper p2"></span>
-        <span class="f-front"><span class="f-ico">${it.ico}</span></span>
-      </span>
-      <span class="f-name">${it.k}</span>
-      <span class="f-sub">${it.v}</span>
-    </a>`;
-
-  const emailFolder = { k: 'email', v: 'open to read', act: 'email', c1: '#C9CFF0', c2: '#8FA4E3', ico: ICON.mail };
-
-  c.innerHTML = `
-    <div class="page">
-      <div class="page-eyebrow">say hi</div>
-      <h1 class="page-title">let&rsquo;s talk</h1>
-      <p class="page-sub">The fastest way to reach me is email. Otherwise, I&rsquo;m filed away in the usual places. Hover a folder to peek inside, click to open.</p>
-      <div class="folder-grid">
-        ${[emailFolder, ...otherItems].map(folderEl).join('')}
-      </div>
-    </div>`;
-
-  // email folder opens a popup
-  const emailFol = c.querySelector('[data-act="email"]');
-  if (emailFol) emailFol.addEventListener('click', (e) => { e.preventDefault(); openEmailModal(); });
-}
-
-function openEmailModal() {
-  const L = window.LINKS;
-  const gmail = (addr) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(addr)}&su=${encodeURIComponent('Hello Jacq')}`;
-  const bg = document.createElement('div');
-  bg.className = 'modal-bg';
-  const row = (addr) => `
-    <div class="em-row">
-      <span class="em-ico">${ICON.mail}</span>
-      <span class="em-addr">${addr}</span>
-      <button class="em-copy" data-copy="${addr}">Copy</button>
-    </div>`;
-  bg.innerHTML = `
-    <div class="modal email-modal">
-      <div class="em-body">
-        <div class="page-eyebrow">contact</div>
-        <h2 class="em-title">Say hi.</h2>
-        <p class="em-desc">The fastest way to reach me is email. Open in Gmail, or copy the address and drop me a line whenever.</p>
-        ${row(L.email)}
-      </div>
-      <div class="em-foot">
-        <button class="btn" data-close>Close</button>
-        <a class="btn primary" href="${gmail(L.email)}" target="_blank">Open in Gmail</a>
-      </div>
-    </div>`;
-  bg.addEventListener('click', (e) => { if (e.target === bg || e.target.closest('[data-close]')) bg.remove(); });
-  bg.querySelectorAll('.em-copy').forEach(b => b.addEventListener('click', (e) => {
-    e.preventDefault(); e.stopPropagation();
-    copyText(b.dataset.copy);
-    const old = b.textContent; b.textContent = 'Copied ✓';
-    setTimeout(() => { b.textContent = old; }, 1500);
-  }));
-  document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { bg.remove(); document.removeEventListener('keydown', esc); } });
-  document.body.appendChild(bg);
 }
