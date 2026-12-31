@@ -18,14 +18,14 @@ export const contact = {
       fullSpin: false,
     },
     {
-      label: "in the boardroom",
+      label: "business formal",
       alt: "a porcelain doll of Jacqline in a black suit and ivory blouse",
       model: "/doll/doll-boardroom.glb",
       image: "/doll/doll-boardroom.webp",
       fullSpin: false,
     },
     {
-      label: "out tonight",
+      label: "girls night out",
       alt: "a porcelain doll of Jacqline in a black velvet gown with ivory faux fur trim",
       model: "/doll/doll-gala.glb",
       image: "/doll/doll-gala.webp",
