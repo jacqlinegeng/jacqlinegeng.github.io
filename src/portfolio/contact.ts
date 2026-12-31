@@ -1,9 +1,10 @@
 import { contact } from "./content";
 import { reducedMotion } from "./appearance";
-import type { createDoll } from "./doll";
+import type { startDoll } from "./doll-spin.js";
 import "./contact.css";
 
 type Topic = (typeof contact.topics)[number];
+type Outfit = (typeof contact.outfits)[number];
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?: string) {
   const node = document.createElement(tag);
@@ -264,28 +265,28 @@ export function renderContact(container: HTMLElement, getAddress: () => string) 
   const { signal } = controller;
   const page = element("div", "page contact-page");
   const stage = element("div", "contact-stage");
-  const scene = element("div", "contact-scene");
-  const actor = element("div", "contact-actor");
-  const canvas = element("canvas");
-  canvas.setAttribute("aria-hidden", "true");
-  const image = element("img");
-  image.draggable = false;
+  const canvas = element("canvas", "contact-doll");
+  canvas.tabIndex = 0;
+  canvas.setAttribute("role", "slider");
+  canvas.setAttribute("aria-valuemin", "-180");
+  canvas.setAttribute("aria-valuemax", "180");
+  canvas.setAttribute("aria-valuenow", "0");
+  const hint = element("button", "contact-turn", "drag to turn me");
+  hint.type = "button";
+  hint.disabled = true;
   const speech = element("div", "contact-speech");
   speech.setAttribute("role", "status");
-  let doll: ReturnType<typeof createDoll> | undefined;
+  let doll: ReturnType<typeof startDoll> | undefined;
   let line = 0;
   let timer: number;
-  let outfit = contact.outfits[0];
+  let outfit: Outfit = contact.outfits[0];
 
-  const figure = button("", () => {
-    doll?.poke();
+  function onPoke() {
+    if (!panel.hidden) return;
     speech.textContent = contact.lines[line++ % contact.lines.length];
     clearTimeout(timer);
     timer = window.setTimeout(() => { speech.textContent = ""; }, 1900);
-  }, "contact-figure");
-  figure.append(image);
-  actor.append(element("div", "contact-glow"), element("div", "contact-shadow"), canvas, figure, speech);
-  scene.append(actor);
+  }
 
   const moods = element("div", "contact-moods");
   moods.setAttribute("role", "group");
@@ -293,12 +294,11 @@ export function renderContact(container: HTMLElement, getAddress: () => string) 
   const choices = contact.outfits.map(option => button(option.label, () => wear(option)));
   moods.append(element("small", "", contact.mood), ...choices);
 
-  function wear(option: typeof outfit) {
+  function wear(option: Outfit) {
     outfit = option;
-    image.alt = option.alt;
-    image.src = option.image;
+    canvas.setAttribute("aria-label", option.alt + ", use the arrow keys to turn her");
     choices.forEach((choice, index) => choice.setAttribute("aria-pressed", String(option === contact.outfits[index])));
-    doll?.wear(option);
+    doll?.wear(option.id).catch(showLoadError);
   }
   wear(outfit);
 
@@ -316,7 +316,6 @@ export function renderContact(container: HTMLElement, getAddress: () => string) 
     bubbles.hidden = false;
     bubbles.inert = false;
     bubbles.classList.add("returning");
-    doll?.setChat(false);
     launcher.focus();
   }
 
@@ -332,7 +331,6 @@ export function renderContact(container: HTMLElement, getAddress: () => string) 
         bubble.classList.remove("pop");
         stage.classList.add("talking");
         panel.hidden = false;
-        doll?.setChat(true);
         showConversation(panel, topic, openMail, close, () => doll?.poke());
       }
       if (reducedMotion.matches) return openChat();
@@ -353,21 +351,37 @@ export function renderContact(container: HTMLElement, getAddress: () => string) 
   const footer = element("footer", "contact-footer");
   const skip = button("just email me", () => openMail(skip));
   footer.append(element("span", "", contact.footer), skip);
-  stage.append(scene, bubbles, panel, moods);
+  stage.append(element("div", "contact-glow"), element("div", "contact-shadow"),
+    canvas, hint, bubbles, speech, panel, moods);
   page.append(element("div", "page-eyebrow", contact.eyebrow), element("h1", "page-title", contact.title),
     element("p", "page-sub", contact.intro), stage, footer);
   container.replaceChildren(page);
 
-  // The selected still and all contact controls work independently of WebGL.
-  import("./doll").then(({ createDoll }) => {
-    if (!signal.aborted) doll = createDoll(stage, actor, canvas, figure, outfit, !panel.hidden, signal);
-  }).catch(() => {
-    actor.classList.remove("rendering");
-  });
+  function showLoadError() {
+    if (!signal.aborted) speech.textContent = "couldn’t load all the views. you can still pick a bubble.";
+  }
+
+  import("./doll-spin.js").then(({ startDoll }) => {
+    if (signal.aborted) return;
+    function start() {
+      doll?.destroy();
+      doll = startDoll({
+        canvas, stage, hint, onPoke,
+        first: outfit.id,
+        others: contact.outfits.filter(item => item !== outfit).map(item => item.id),
+        frameUrl: (id, k) => `/contact/spin/${id}/${String(k).padStart(2, "0")}.webp`,
+      });
+      doll.ready.catch(showLoadError);
+    }
+    start();
+    // The spinner reads the motion preference when it starts.
+    reducedMotion.addEventListener("change", start, { signal });
+  }).catch(showLoadError);
 
   return {
     destroy() {
       controller.abort();
+      doll?.destroy();
       clearTimeout(timer);
       clearTimeout(popTimer);
       page.remove();

@@ -2,13 +2,13 @@
 
 .page.contact-page {
   --muted: #625e6c;
-  --doll-height: 400px;
-  --doll-offset: 12px;
   --glass-light: #ffffffcc;
   --glass-edge: #dfe3f6cc;
   --shine: #fff9;
   display: flex;
   flex-direction: column;
+  /* Fade in without moving the stage or adding a temporary scrollbar. */
+  animation-name: contact-open;
   overflow-x: clip;
   min-height: 100dvh;
   max-width: 1080px;
@@ -45,77 +45,61 @@
   margin-top: 2px;
 }
 
-/* The canvas, hit target and matching still travel together. */
-.contact-scene {
+.contact-doll {
   position: absolute;
   inset: 0;
-  overflow: clip;
-  pointer-events: none;
-}
-.night .contact-scene {
-  mask-image: linear-gradient(to right, transparent, black 28px, black calc(100% - 28px), transparent);
-}
-.contact-actor {
   width: 100%;
   height: 100%;
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
 }
-.talking .contact-actor { transform: translateX(max(-238px, 88px - 50%)); }
-.contact-actor > * { grid-area: 1 / 1; position: relative; }
+.contact-doll:focus-visible {
+  outline: 2px solid var(--slash);
+  outline-offset: -4px;
+  border-radius: 14px;
+}
+.contact-glow, .contact-shadow, .contact-stage .contact-turn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
 .contact-glow {
   width: min(400px, 100%);
   height: 460px;
-  top: 20px;
+  top: 60px;
 }
 .night .contact-glow {
   background: radial-gradient(closest-side, #8f86d66b, #8f86d61f 60%, transparent);
 }
 .contact-shadow {
-  top: calc(var(--doll-height) / 2 + var(--doll-offset) + 3px);
+  bottom: 46px;
   width: 160px;
   height: 18px;
   border-radius: 50%;
   background: radial-gradient(closest-side, #1c1b2045, transparent);
-  transform: translateY(var(--shadow-y, 0)) scale(var(--shadow-scale, 1));
 }
 .night .contact-shadow { background: radial-gradient(closest-side, #000c, transparent); }
-.contact-actor canvas {
-  width: min(340px, 100%);
-  height: 100%;
-  visibility: hidden;
+.contact-stage .contact-turn {
+  bottom: 10px;
+  padding: 0 8px;
+  font: 12px/24px var(--mono);
+  color: var(--muted);
+  cursor: default;
+  white-space: nowrap;
 }
-.contact-actor .contact-figure {
-  pointer-events: auto;
-  touch-action: pan-y pinch-zoom;
-  user-select: none;
-  -webkit-user-select: none;
-  width: calc(var(--doll-height) * .38);
-  height: var(--doll-height);
-  top: var(--doll-offset);
-  border-radius: 6px;
+.contact-turn:not(:disabled) {
+  color: var(--link-on);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.contact-figure img {
-  position: absolute;
-  height: 101%;
-  width: auto;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  -webkit-user-drag: none;
-  pointer-events: none;
-}
-.contact-actor.rendering canvas { visibility: visible; }
-.contact-actor.rendering img { opacity: 0; }
-.contact-actor.rendering .contact-figure { cursor: grab; }
-.contact-actor.rendering .contact-figure:active { cursor: grabbing; }
 .contact-speech {
-  align-self: start;
-  justify-self: start;
-  top: 78px;
-  left: calc(50% + 58px);
-  max-width: calc(50% - 60px);
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  bottom: calc(100% - 48px);
+  left: calc(50% + 12px);
+  max-width: calc(50% - 12px);
   background: var(--card);
   border: 1px solid var(--slash);
   border-radius: 16px 16px 16px 3px;
@@ -124,8 +108,6 @@
   transition: opacity .25s;
 }
 .contact-speech:empty { opacity: 0; }
-/* Keep her in front of the bubbles while dragging or springing back from chat. */
-.contact-stage:not(.talking) .contact-scene { z-index: 1; }
 
 .contact-page .contact-bubble {
   position: absolute;
@@ -237,7 +219,7 @@
 
 .contact-chat {
   position: absolute;
-  left: 43%;
+  left: calc(50% + 110px);
   top: 50%;
   transform: translateY(-50%);
   width: 352px;
@@ -344,6 +326,10 @@
 .contact-mail-choice:hover { background: var(--swipe); }
 .contact-dialog .contact-mail-cancel { font-size: 14px; color: var(--muted); padding: 4px 0; }
 
+@media (min-width: 901px) {
+  .talking .contact-moods { visibility: hidden; }
+  .contact-chat { width: min(352px, 50% - 110px); }
+}
 @media (max-width: 1240px) {
   .contact-moods {
     position: static;
@@ -358,18 +344,18 @@
   .contact-moods small { display: none; }
 }
 @media (min-width: 901px) and (max-width: 1240px) {
-  .contact-stage { height: 520px; margin-bottom: 46px; }
+  .contact-stage { margin-bottom: 36px; }
   .contact-moods { position: absolute; top: calc(100% + 6px); }
-  .contact-chat { left: auto; right: clamp(0px, 100% - 572px, 13%); width: min(352px, 100% - 220px); }
+  .contact-chat { left: calc(50% + 88px); width: min(352px, 50% - 88px); }
 }
 @media (max-width: 900px) {
-  .page.contact-page { --doll-height: 300px; --doll-offset: 4px; min-height: auto; padding: 26px 22px 24px; }
-  .contact-stage { height: auto; display: flex; flex-direction: column; gap: 10px; }
-  .contact-scene { position: relative; height: 340px; }
-  .talking .contact-actor { transform: none; }
+  .page.contact-page { min-height: auto; padding: 26px 22px 24px; }
+  .contact-stage { height: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 372px; }
+  .contact-doll { height: 340px; }
+  .contact-stage .contact-turn { top: 332px; bottom: auto; }
   .contact-glow { width: min(300px, 100%); height: 340px; top: 0; }
-  .contact-shadow { top: 155px; }
-  .contact-speech { left: calc(50% + 32px); top: 0; max-width: calc(50% - 32px); padding: 6px 9px; }
+  .contact-shadow { top: 316px; bottom: auto; }
+  .contact-speech { left: calc(50% + 32px); top: 0; bottom: auto; max-width: calc(50% - 32px); padding: 6px 9px; }
   .contact-bubbles {
     display: flex;
     flex-wrap: wrap;
@@ -398,5 +384,4 @@
 @media (prefers-reduced-motion: reduce) {
   .contact-spray { display: none; }
   .contact-speech { transition: none; }
-  .contact-actor.rendering .contact-figure { cursor: pointer; }
 }
