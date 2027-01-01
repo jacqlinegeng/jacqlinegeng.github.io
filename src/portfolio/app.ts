@@ -283,7 +283,7 @@ function renderPage(route) {
   if (route === 'projects') return renderProjects(c, window.PROJECTS);
   if (route === 'writing')  writing = renderWriting(c, window.NOTES, window.LINKS);
   if (route === 'reading')  reading = renderReading(c, window.BOOKS);
-  if (route === 'contact')  contact = renderContact(c, () => window.LINKS.email);
+  if (route === 'contact')  contact = renderContact(c);
 }
 
 /* ---------- ABOUT ---------- */

@@ -1,6 +1,12 @@
 import { useEffect } from "react";
 import { initPortfolio } from "../portfolio/app";
 import signature from "../portfolio/jacqline-signature.svg?raw";
+import "@fontsource/cormorant-garamond/latin-400.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-400-italic.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import "@fontsource/figtree/latin-400.css";
+import "@fontsource/figtree/latin-500.css";
 import "../portfolio/portfolio.css";
 
 /**

@@ -26,25 +26,7 @@ export const contact = {
       id: "gala",
     },
   ] as const,
-  lines: ["oh hi, that tickles", "careful, i am porcelain", "pick a bubble, i am listening"],
-  topics: [
-    { label: "collaborate", questions: ["what are you building?", "where do i fit in?", "what's your timeline?"] },
-    { label: "research", questions: ["what's the topic?", "which lab or school?", "anything i should read first?"] },
-    { label: "speaking", questions: ["what's the event, and when?", "who's in the room?", "talk, panel or workshop?"] },
-    {
-      label: "just say hi",
-      questions: ["what's on your mind?"],
-      ideas: ["ask me why i left consulting", "tell me about a book you gave up on", "what are you building this weekend?"],
-    },
-  ],
-  lastQuestion: "and who should i say this is from?",
-  missingAnswer: "just a few words is fine",
-  missingName: "a name helps me write back",
-  preview: "here's what i'll pass along.",
-  notice: "nothing is sent until you press send in your own email.",
-  footer: "prefer to skip the chat?",
-  mailTitle: "almost there",
-  mailHint: "pick where to write it. your message opens ready to send.",
+  lines: ["oh hi, that tickles", "careful, i am porcelain"],
 };
 
 export function loadContent() {

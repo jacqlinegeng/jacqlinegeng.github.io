@@ -10,9 +10,10 @@ export function startDoll(options: {
   first?: Outfit;
   others?: Outfit[];
   onPoke: () => void;
+  onToggleZoom: () => void;
 }): {
   wear(outfit: Outfit): Promise<void>;
-  poke(): void;
+  setZoom(enabled: boolean, instant?: boolean): void;
   first: Promise<void>;
   ready: Promise<void>;
   destroy(): void;

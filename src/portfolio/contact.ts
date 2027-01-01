@@ -1,9 +1,7 @@
 import { contact } from "./content";
-import { reducedMotion } from "./appearance";
 import type { startDoll } from "./doll-spin.js";
 import "./contact.css";
 
-type Topic = (typeof contact.topics)[number];
 type Outfit = (typeof contact.outfits)[number];
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?: string) {
@@ -20,247 +18,120 @@ function button(text: string, action: () => void, className = "") {
   return node;
 }
 
-function createMailDialog(page: HTMLElement, getAddress: () => string) {
-  const dialog = element("dialog", "contact-dialog");
-  const card = element("div", "contact-dialog-card");
-  const title = element("h2", "", contact.mailTitle);
-  const hint = element("p", "", contact.mailHint);
-  title.id = "contact-mail-title";
-  hint.id = "contact-mail-hint";
-  dialog.setAttribute("aria-labelledby", title.id);
-  dialog.setAttribute("aria-describedby", hint.id);
-  let opener: HTMLButtonElement;
-  let subject = "", message = "";
+function createSentence(signal: AbortSignal) {
+  const form = element("form", "nt2");
+  form.innerHTML = `
+    <p class="q">hi jacqline, i'm <input class="nm" aria-label="your name" placeholder="your name" autocomplete="name" maxlength="60"> and i'd love to <span class="pw">
+      <button type="button" class="pk" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="pl" aria-label="what you would like to do">
+        <span>build something together</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+      </button>
+      <span class="pl" id="pl" role="listbox" aria-label="what you would like to do">
+        <span role="option" id="o0" aria-selected="true">build something together</span>
+        <span role="option" id="o1" aria-selected="false">talk research</span>
+        <span role="option" id="o2" aria-selected="false">invite you to speak</span>
+        <span role="option" id="o3" aria-selected="false">just say hi</span>
+      </span>
+    </span></p>
+    <div class="bar">
+      <input class="ms" aria-label="your message" placeholder="add a line or two, if you like">
+      <button class="snd" aria-label="open in my email app"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+    </div>
+    <p class="alt">opens your email app, or <button type="button" id="gm">use gmail</button></p>`;
+
+  const picker = form.querySelector<HTMLElement>(".pw");
+  const trigger = form.querySelector<HTMLButtonElement>(".pk");
+  const list = form.querySelector<HTMLElement>(".pl");
+  const options = Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'));
+  let selected = 0, active = 0, changed = false;
+
+  function mark(index: number) {
+    active = (index + options.length) % options.length;
+    options.forEach((option, i) => option.classList.toggle("on", i === active));
+    trigger.setAttribute("aria-activedescendant", options[active].id);
+  }
+
+  function positionList() {
+    if (!picker.classList.contains("open")) return;
+    const bounds = picker.getBoundingClientRect();
+    const left = bounds.left + (bounds.width - list.offsetWidth) / 2;
+    const right = document.documentElement.clientWidth - 12 - list.offsetWidth;
+    list.style.marginLeft = Math.max(12 - left, Math.min(0, right - left)) + "px";
+  }
+
+  function menu(open: boolean) {
+    picker.classList.toggle("open", open);
+    trigger.setAttribute("aria-expanded", String(open));
+    if (open) {
+      mark(selected);
+      positionList();
+    } else trigger.removeAttribute("aria-activedescendant");
+  }
+
+  function choose(index: number) {
+    if (index !== selected) changed = true;
+    selected = index;
+    trigger.firstElementChild.textContent = options[index].textContent;
+    options.forEach((option, i) => option.setAttribute("aria-selected", String(i === index)));
+    menu(false);
+  }
+
+  trigger.onclick = () => menu(!picker.classList.contains("open"));
+  options.forEach((option, i) => {
+    option.onpointerenter = () => mark(i);
+    option.onclick = () => {
+      choose(i);
+      trigger.focus({ preventScroll: true });
+    };
+  });
+  trigger.onkeydown = event => {
+    const key = event.key;
+    const open = picker.classList.contains("open");
+    if (key === "ArrowDown" || key === "ArrowUp") {
+      event.preventDefault();
+      if (open) mark(active + (key === "ArrowDown" ? 1 : -1));
+      else menu(true);
+    } else if (open && (key === "Home" || key === "End")) {
+      event.preventDefault();
+      mark(key === "Home" ? 0 : -1);
+    } else if (open && (key === "Enter" || key === " ")) {
+      event.preventDefault();
+      choose(active);
+    } else if (open && key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      menu(false);
+    } else if (open && key === "Tab") menu(false);
+  };
+  document.addEventListener("pointerdown", event => {
+    if (picker.classList.contains("open") && !picker.contains(event.target as Node)) menu(false);
+  }, { signal });
+  window.addEventListener("resize", positionList, { signal });
 
   function compose(gmail: boolean) {
-    // The destination exists only for this handoff, never in the document.
-    const to = encodeURIComponent(getAddress());
-    const heading = encodeURIComponent(subject);
-    const body = encodeURIComponent(message);
-    dialog.close();
-    if (gmail) {
-      window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + to + "&su=" + heading + "&body=" + body,
-        "_blank", "noopener,noreferrer");
-    } else {
-      window.location.assign("mailto:" + to.replace("%40", "@") + "?subject=" + heading + "&body=" + body);
+    const name = form.querySelector<HTMLInputElement>(".nm").value.trim();
+    const message = form.querySelector<HTMLInputElement>(".ms").value.trim();
+    const topic = options[selected].textContent;
+    const to = ["jacqline", "genesislabs.vc"].join(String.fromCharCode(64));
+    let query = "";
+    if (name || message || changed) {
+      const subject = topic + (name ? ", from " + name : "");
+      const body = "hi jacqline,\n\n" + (name ? "i'm " + name + " and i'd" : "i'd") + " love to " + topic + "."
+        + (message ? "\n\n" + message : "") + (name ? "\n\n" + name : "");
+      query = (gmail ? "&su=" : "?subject=") + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     }
+    if (gmail) window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + to + query, "_blank", "noopener");
+    else window.location.assign("mailto:" + to + query);
   }
 
-  card.append(title, hint);
-  for (const label of ["gmail", "my email app"]) {
-    const choice = button(label, () => compose(label === "gmail"), "contact-mail-choice");
-    const arrow = element("span", "", "↗");
-    arrow.setAttribute("aria-hidden", "true");
-    choice.append(arrow);
-    card.append(choice);
-  }
-  card.append(button("not yet", () => dialog.close(), "contact-mail-cancel"));
-  dialog.append(card);
-  page.append(dialog);
-  dialog.onclick = event => {
-    if (event.target === dialog) dialog.close();
+  form.onsubmit = event => {
+    event.preventDefault();
+    compose(false);
   };
-  dialog.onclose = () => {
-    subject = message = "";
-    opener.focus({ preventScroll: true });
-  };
-
-  return function open(trigger: HTMLButtonElement, title = "hi from your website", text = "") {
-    opener = trigger;
-    subject = title;
-    message = text;
-    dialog.showModal();
-  };
+  form.querySelector<HTMLButtonElement>("#gm").onclick = () => compose(true);
+  return form;
 }
 
-function showConversation(panel: HTMLElement, topic: Topic, openMail: ReturnType<typeof createMailDialog>,
-  close: () => void, poke: () => void) {
-  const questions = [...topic.questions, contact.lastQuestion];
-  const answers: string[] = [];
-  let step = 0;
-  let idea = 0;
-  const progress = element("div", "contact-progress");
-  const prompt = element("label", "contact-prompt");
-  prompt.htmlFor = "contact-answer";
-  prompt.setAttribute("aria-live", "polite");
-  const controls = element("div");
-  const back = () => {
-    step--;
-    ask();
-  };
-
-  function focus(field: HTMLElement) {
-    field.focus({ preventScroll: true });
-    panel.scrollIntoView({ block: "nearest" });
-  }
-
-  function ask() {
-    const last = step === questions.length - 1;
-    const required = step === 0 || last;
-    if (!panel.contains(prompt)) panel.replaceChildren(progress, prompt, controls);
-    progress.replaceChildren(element("span", "", topic.label), element("span", "", (step + 1) + " of " + questions.length));
-    prompt.textContent = questions[step];
-    const field = last ? element("input") : element("textarea");
-    if (field instanceof HTMLTextAreaElement) field.rows = 3;
-    else field.autocomplete = "name";
-    field.id = prompt.htmlFor;
-    field.required = required;
-    field.value = answers[step] ?? "";
-    const error = element("div", "contact-error");
-    error.setAttribute("role", "alert");
-    error.id = "contact-error";
-    field.setAttribute("aria-describedby", error.id);
-    function clearError() {
-      error.textContent = "";
-      field.removeAttribute("aria-invalid");
-    }
-    field.oninput = clearError;
-
-    function advance(value: string) {
-      if (required && !value) {
-        error.textContent = last ? contact.missingName : contact.missingAnswer;
-        field.setAttribute("aria-invalid", "true");
-        field.focus();
-        return;
-      }
-      answers[step] = value;
-      step++;
-      if (last) preview();
-      else ask();
-      poke();
-    }
-
-    const next = () => advance(field.value.trim());
-    field.onkeydown = (event: KeyboardEvent) => {
-      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
-        event.preventDefault();
-        next();
-      }
-    };
-    const actions = element("div", "contact-actions");
-    actions.append(button("next", next));
-    if (!required) actions.append(button("skip", () => advance(""), "quiet"));
-    const ideas = topic.ideas;
-    if (ideas && step === 0) {
-      actions.append(button("give me an idea", () => {
-        field.value = ideas[idea++ % ideas.length];
-        clearError();
-        field.focus();
-      }, "quiet"));
-    }
-    if (step) actions.append(button("back", () => { answers[step] = field.value; back(); }, "quiet"));
-    actions.append(button("close", close, "quiet"));
-    controls.replaceChildren(field, error, actions);
-    focus(field);
-  }
-
-  function preview() {
-    const subject = element("input");
-    const message = element("textarea");
-    subject.setAttribute("aria-label", "subject");
-    message.setAttribute("aria-label", "message");
-    message.rows = 8;
-    subject.value = answers[0].split(/\r?\n/)[0];
-    message.value = answers.filter(Boolean).join("\n\n");
-
-    const send = button("send it", () => openMail(send, subject.value, message.value));
-    const copy = button("copy", async () => {
-      try {
-        await navigator.clipboard.writeText(message.value);
-        copy.textContent = "copied";
-      } catch {
-        if (!message.isConnected) return;
-        message.focus();
-        message.select();
-        copy.textContent = "press copy on your keyboard";
-      }
-    });
-    copy.setAttribute("aria-live", "polite");
-
-    subject.oninput = message.oninput = () => { copy.textContent = "copy"; };
-
-    const actions = element("div", "contact-actions");
-    actions.append(send, copy, button("start over", close, "quiet"));
-    panel.replaceChildren(element("div", "contact-prompt", contact.preview), subject, message, actions,
-      element("p", "contact-notice", contact.notice));
-    focus(subject);
-  }
-
-  ask();
-}
-
-function floatBubbles(container: HTMLElement, signal: AbortSignal) {
-  const paths = Array.from(container.querySelectorAll("button"), (button, index) => ({
-    button, glass: button.querySelector("span")!, phase: index * 9.7, speed: 1,
-  }));
-  let frame = 0, last = 0;
-  let visible = false;
-
-  function tick(now: number) {
-    const dt = Math.min(0.05, (now - last) / 1000);
-    const travel = window.innerWidth <= 900 ? 0.22 : 1;
-    last = now;
-    paths.forEach((path, i) => {
-      // Ease each clock to a stop without resetting its position on the path.
-      const resting = path.button.matches(":hover, :focus-visible");
-      path.speed += ((resting ? 0 : 1) - path.speed) * dt * 6;
-      if (container.inert) return;
-      if (path.speed > 0.02) path.phase += dt * path.speed;
-      const t = path.phase;
-      const x = 15 * Math.sin(t * .43 + i) + 6 * Math.sin(t * .91 + i * 2);
-      const y = 17 * Math.cos(t * .37 + i * 1.7) + 6 * Math.sin(t * .83 + i);
-      path.glass.style.translate = (x * travel).toFixed(2) + "px " + (y * travel).toFixed(2) + "px";
-      path.glass.style.rotate = (Math.sin(t * .5 + i) * 2.2 * travel).toFixed(2) + "deg";
-    });
-    frame = requestAnimationFrame(tick);
-  }
-
-  function sync() {
-    cancelAnimationFrame(frame);
-    if (reducedMotion.matches) {
-      paths.forEach(({ glass }) => {
-        glass.style.removeProperty("translate");
-        glass.style.removeProperty("rotate");
-      });
-    } else if (visible && !document.hidden && !signal.aborted) {
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    }
-  }
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
-  });
-  observer.observe(container);
-  document.addEventListener("visibilitychange", sync, { signal });
-  reducedMotion.addEventListener("change", sync, { signal });
-  signal.addEventListener("abort", () => {
-    observer.disconnect();
-    cancelAnimationFrame(frame);
-  }, { once: true });
-}
-
-function burst(bubble: HTMLButtonElement) {
-  const spray = element("i", "contact-spray");
-  spray.setAttribute("aria-hidden", "true");
-  spray.style.translate = bubble.querySelector("span")!.style.translate;
-  const rx = bubble.offsetWidth * .45;
-  const ry = bubble.offsetHeight * .45;
-  for (let i = 0; i < 16; i++) {
-    const drop = element("i");
-    const angle = i * Math.PI / 8 + (i % 3) * .12;
-    const distance = 26 + i * 13 % 34;
-    drop.style.setProperty("--x", Math.cos(angle) * (rx + distance) + "px");
-    drop.style.setProperty("--y", Math.sin(angle) * (ry + distance) + "px");
-    drop.style.width = 5 + i * 7 % 9 + "px";
-    spray.append(drop);
-  }
-  bubble.append(spray);
-  bubble.classList.add("pop");
-  return spray;
-}
-
-export function renderContact(container: HTMLElement, getAddress: () => string) {
+export function renderContact(container: HTMLElement) {
   const controller = new AbortController();
   const { signal } = controller;
   const page = element("div", "page contact-page");
@@ -274,6 +145,10 @@ export function renderContact(container: HTMLElement, getAddress: () => string) 
   const hint = element("button", "contact-turn", "drag to turn me");
   hint.type = "button";
   hint.disabled = true;
+  const zoom = button("zoom in", toggleZoom, "contact-zoom");
+  const viewControls = element("div", "contact-view-controls");
+  viewControls.append(hint, zoom);
+  let zoomed = false;
   const speech = element("div", "contact-speech");
   speech.setAttribute("role", "status");
   let doll: ReturnType<typeof startDoll> | undefined;
@@ -282,7 +157,6 @@ export function renderContact(container: HTMLElement, getAddress: () => string) 
   let outfit: Outfit = contact.outfits[0];
 
   function onPoke() {
-    if (!panel.hidden) return;
     speech.textContent = contact.lines[line++ % contact.lines.length];
     clearTimeout(timer);
     timer = window.setTimeout(() => { speech.textContent = ""; }, 1900);
@@ -302,80 +176,44 @@ export function renderContact(container: HTMLElement, getAddress: () => string) 
   }
   wear(outfit);
 
-  const panel = element("section", "contact-chat");
-  panel.hidden = true;
-  const openMail = createMailDialog(page, getAddress);
-  const bubbles = element("div", "contact-bubbles");
-  let launcher: HTMLButtonElement;
-  let popTimer: number;
-
-  function close() {
-    panel.hidden = true;
-    panel.replaceChildren();
-    stage.classList.remove("talking");
-    bubbles.hidden = false;
-    bubbles.inert = false;
-    bubbles.classList.add("returning");
-    launcher.focus();
+  function setZoom(enabled: boolean) {
+    zoomed = enabled;
+    zoom.textContent = enabled ? "zoom out" : "zoom in";
+    speech.textContent = "";
+    stage.classList.toggle("zoomed", enabled);
+    doll?.setZoom(enabled);
   }
 
-  for (const topic of contact.topics) {
-    const bubble = button("", () => {
-      if (bubbles.inert) return;
-      launcher = bubble;
-      speech.textContent = "";
-      bubbles.inert = true;
-      bubbles.classList.remove("returning");
-      function openChat() {
-        bubbles.hidden = true;
-        bubble.classList.remove("pop");
-        stage.classList.add("talking");
-        panel.hidden = false;
-        showConversation(panel, topic, openMail, close, () => doll?.poke());
-      }
-      if (reducedMotion.matches) return openChat();
-      const spray = burst(bubble);
-      popTimer = window.setTimeout(() => {
-        spray.remove();
-        openChat();
-      }, 430);
-    }, "contact-bubble");
-    bubble.append(element("span", "", topic.label));
-    bubbles.append(bubble);
+  function toggleZoom() {
+    setZoom(!zoomed);
   }
-  floatBubbles(bubbles, signal);
-  page.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !event.isComposing && !panel.hidden && !page.querySelector("dialog[open]")) close();
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !event.isComposing && zoomed) setZoom(false);
   }, { signal });
 
-  const footer = element("footer", "contact-footer");
-  const skip = button("just email me", () => openMail(skip));
-  footer.append(element("span", "", contact.footer), skip);
   stage.append(element("div", "contact-glow"), element("div", "contact-shadow"),
-    canvas, hint, bubbles, speech, panel, moods);
-  page.append(element("div", "page-eyebrow", contact.eyebrow), element("h1", "page-title", contact.title),
-    element("p", "page-sub", contact.intro), stage, footer);
+    canvas, viewControls, speech);
+  const header = element("div", "contact-header");
+  header.append(element("div", "page-eyebrow", contact.eyebrow), element("h1", "page-title", contact.title),
+    element("p", "page-sub", contact.intro));
+  page.append(header, stage, createSentence(signal), moods);
   container.replaceChildren(page);
 
   function showLoadError() {
-    if (!signal.aborted) speech.textContent = "couldn’t load all the views. you can still pick a bubble.";
+    if (!signal.aborted) speech.textContent = "couldn’t load all the views.";
   }
 
   import("./doll-spin.js").then(({ startDoll }) => {
     if (signal.aborted) return;
-    function start() {
-      doll?.destroy();
-      doll = startDoll({
-        canvas, stage, hint, onPoke,
-        first: outfit.id,
-        others: contact.outfits.filter(item => item !== outfit).map(item => item.id),
-        frameUrl: (id, k) => `/contact/spin/${id}/${String(k).padStart(2, "0")}.webp`,
-      });
-      doll.ready.catch(showLoadError);
-    }
-    start();
-    // The spinner reads the motion preference when it starts.
-    reducedMotion.addEventListener("change", start, { signal });
+    doll = startDoll({
+      canvas, stage, hint, onPoke, onToggleZoom: toggleZoom,
+      first: outfit.id,
+      others: contact.outfits.filter(item => item !== outfit).map(item => item.id),
+      frameUrl: (id, k) => `/contact/spin/${id}/${String(k).padStart(2, "0")}.webp`,
+    });
+    if (zoomed) doll.setZoom(true, true);
+    doll.ready.catch(showLoadError);
   }).catch(showLoadError);
 
   return {
@@ -383,7 +221,6 @@ export function renderContact(container: HTMLElement, getAddress: () => string) 
       controller.abort();
       doll?.destroy();
       clearTimeout(timer);
-      clearTimeout(popTimer);
       page.remove();
     },
   };
