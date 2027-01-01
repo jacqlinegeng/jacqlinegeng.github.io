@@ -36,7 +36,7 @@ function createSentence(signal: AbortSignal) {
       <input class="ms" aria-label="your message" placeholder="add a line or two, if you like">
       <button class="snd" aria-label="open in my email app"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
     </div>
-    <p class="alt">opens your email app, or <button type="button" id="gm">use gmail</button></p>`;
+    <p class="alt" aria-live="polite" aria-atomic="true"><span>opens your email app, or</span> <button type="button" id="gm">use gmail</button></p>`;
 
   const picker = form.querySelector<HTMLElement>(".pw");
   const trigger = form.querySelector<HTMLButtonElement>(".pk");
@@ -123,11 +123,59 @@ function createSentence(signal: AbortSignal) {
     else window.location.assign("mailto:" + to + query);
   }
 
+  const status = form.querySelector<HTMLElement>(".alt span");
+  const alternate = form.querySelector<HTMLButtonElement>("#gm");
+  const arrow = form.querySelector<HTMLButtonElement>(".snd");
+  const touch = matchMedia("(hover: none) and (pointer: coarse)");
+  let alternateOpensGmail = touch.matches;
+  let attempt: AbortController | undefined;
+
+  function resetFeedback() {
+    attempt?.abort();
+    attempt = undefined;
+    alternateOpensGmail = touch.matches;
+    status.textContent = touch.matches ? "opens your email app, or" : "opens gmail, or";
+    arrow.setAttribute("aria-label", touch.matches ? "open in my email app" : "open in gmail");
+    alternate.hidden = false;
+    alternate.textContent = touch.matches ? "use gmail" : "use your email app";
+  }
+
+  resetFeedback();
+  touch.addEventListener("change", resetFeedback, { signal });
+
+  function send(viaGmail: boolean) {
+    resetFeedback();
+    if (viaGmail) {
+      compose(true);
+      return;
+    }
+    const pending = new AbortController();
+    attempt = pending;
+    window.addEventListener("blur", resetFeedback, { signal: pending.signal });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) resetFeedback();
+    }, { signal: pending.signal });
+    const timer = window.setTimeout(() => {
+      pending.abort();
+      status.textContent = "nothing opened?";
+      alternateOpensGmail = true;
+      alternate.textContent = "use gmail instead";
+      alternate.hidden = false;
+    }, 1500);
+    pending.signal.addEventListener("abort", () => clearTimeout(timer), { once: true });
+    compose(false);
+    if (!pending.signal.aborted) {
+      status.textContent = "opening your email app...";
+      alternate.hidden = true;
+    }
+  }
+
   form.onsubmit = event => {
     event.preventDefault();
-    compose(false);
+    send(!touch.matches);
   };
-  form.querySelector<HTMLButtonElement>("#gm").onclick = () => compose(true);
+  alternate.onclick = () => send(alternateOpensGmail);
+  signal.addEventListener("abort", () => attempt?.abort(), { once: true });
   return form;
 }
 
